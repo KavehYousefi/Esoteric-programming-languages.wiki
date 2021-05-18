@@ -7,7 +7,7 @@ The RCEM system's constituents embrace a tape of infinite size composed of terna
 
 == The Tape ==
 
-The tape realizes the concept of an infinite series of cells, accessible by means of a subscript or index, which is specified by a signed integer number. While not being restricted to a concrete enumeration scheme, adjacency among cells is expressed in subsequent application of indices: A cell <i>c_i</i>, located at the index ''i'', is an immediate successor to the cell <i>c_{i-1}, and an immediate predecessor to the cell <i>c_{i+1}. Each cell can hold at an instant one of the ternary values 0, 1, or 2; the initial value defaults to 0. The following interpretation is allotted to the three possible digits, or <i>trits</i> (singular <i>trit</i>):
+The tape realizes the concept of an infinite series of cells, accessible by means of a subscript or index, which is specified by a signed integer number. While not being restricted to a concrete enumeration scheme, adjacency among cells is expressed in subsequent application of indices: A cell <i>c_i</i>, located at the index ''i'', is an immediate successor to the cell <i>c_{i-1}</i>, and an immediate predecessor to the cell <i>c_{i+1}</i>. Each cell can hold at an instant one of the ternary values 0, 1, or 2; the initial value defaults to 0. The following interpretation is allotted to the three possible digits, or <i>trits</i> (singular <i>trit</i>):
 
 {| class="wikitable"
 ! Value
@@ -27,7 +27,7 @@ If an operation performed upon a cell would cause a transgression of the valid r
 The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c_0</i> to <i>c_n</i>, the resulting bit sequence amounts to 2^{0} * <i>c_0</i>, 2^{1} * <i>c_1</i>, …, 2^{n} * <i>c_n</i>. This convention affects in particular the instructions
 <code>m::<i>n1</i>::<i>n2</i></code>
 and
-<nowiki>z::<i>n1</i>::<i>n2</i></nowiki>,
+<code>z::<i>n1</i>::<i>n2</i></code>,
 which see below.
 
 == The I-Cell ==
