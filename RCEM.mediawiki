@@ -25,9 +25,9 @@ If an operation performed upon a cell would cause a transgression of the valid r
 ''n'' = ''n'' modulo 3
 
 The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c_0</i> to <i>c_n</i>, the resulting bit sequence amounts to 2^{0} * <i>c_0</i>, 2^{1} * <i>c_1</i>, …, 2^{n} * <i>c_n</i>. This convention affects in particular the instructions
-<code>m::<i>n1</i>::<i>n2</i></code>
+<code>m::𝑛1::𝑛2</code>
 and
-<code>z::<i>n1</i>::<i>n2</i></code>,
+<code>z::𝑛1::𝑛2</code>,
 which see below.
 
 == The I-Cell ==
@@ -35,8 +35,6 @@ which see below.
 The I-Cell, defaulting like a tape cell to an initial zero value, realizes a specialized auxiliary storage for signed integer numbers of any range; hence the ternary nature and its restrictions as inflicted upon a tape cell are not imposed upon this particular unit. Dedicated instructions exist to manipulate, print, and transfer the bit representation from this place to the tape, and <i>vice versa</i>.
 
 The I-Cell may be utilized on those occasions where a binary representation lacks sufficiency, for example the printing of an ASCII character to the screen. In a case like this, the up to eight bits composing the character code and maintained on the tape must be transferred into the I-Cell as a decimal number, and this number, being the ASCII code, will be printed. Likewise, many arithmetic operations are facilitated by using this special cell as a temporary and/or final register.
-
-
 
 == Instructions ==
 
@@ -46,11 +44,11 @@ Instructions in RCEM consist of digits, letters, and special characters; the set
 ! Command
 ! Meaning
 |-
-| <code>r<i>n</i></code> || Moves the current tape cell pointer <i>n</i> steps to the right.
+| <code>r𝑛</code> || Moves the current tape cell pointer <i>n</i> steps to the right.
 |-
-| <code>l<i>n</i></code> || Moves the current tape cell pointer <i>n</i> steps to the left.
+| <code>l𝑛</code> || Moves the current tape cell pointer <i>n</i> steps to the left.
 |-
-| <code>s<i>n</i></code> || Sets the value of the current tape cell to <i>n</i>, which can be any value from the set {0, 1, 2}. 
+| <code>s𝑛</code> || Sets the value of the current tape cell to <i>n</i>, which can be any value from the set {0, 1, 2}. 
 |-
 | <code>o_</code> || Prints out the value stored at the current tape cell.
 |-
@@ -58,9 +56,9 @@ Instructions in RCEM consist of digits, letters, and special characters; the set
 |-
 | <code>x_</code> || Sets the value of the current tape cell to a random value from the set {0, 1, 2}. No assumption is levied upon the quality or behavior of the randomization algorithm.
 |-
-| <code>^<i>n</i></code> || Sets the value of the current tape cell to its value XOR-combined with the value of the tape cell <code>n</code> positions to its right: <code>memory[pointer] = memory[pointer] XOR memory[pointer + <i>n</i>]</code>.
+| <code>^𝑛</code> || Sets the value of the current tape cell to its value XOR-combined with the value of the tape cell <code>n</code> positions to its right: <code>memory[pointer] = memory[pointer] XOR memory[pointer + 𝑛]</code>.
 |-
-| <code>+<i>n</i></code> || Sets the value of the current tape cell to its value AND-combined with the value of the tape cell <code>n</code> positions to its right: <code>memory[pointer] = memory[pointer] AND memory[pointer + <i>n</i>]</code>.
+| <code>+𝑛</code> || Sets the value of the current tape cell to its value AND-combined with the value of the tape cell <code>n</code> positions to its right: <code>memory[pointer] = memory[pointer] AND memory[pointer + 𝑛]</code>.
 |-
 | <code>c_</code> || Switches the value of the current tape cell, setting it to 1 if it equals 0, or to 0 if it equals 1. If the cell value equals 2, it remains unaffected.
 |-
@@ -68,7 +66,7 @@ Instructions in RCEM consist of digits, letters, and special characters; the set
 |-
 | <code>--</code> || Decreases the value of the current tape cell by 1. If the new value would be less than the valid lower bound of 0, no change is imposed.
 |-
-| <code>2<i>n</i></code> || Sets the value of the current tape cell to <i>n</i> if it currently equals 2, otherwise does nothing.
+| <code>2𝑛</code> || Sets the value of the current tape cell to <i>n</i> if it currently equals 2, otherwise does nothing.
 |-
 | <code>m+</code> || Increases the value of the I-Cell by 1.
 |-
@@ -80,11 +78,10 @@ Instructions in RCEM consist of digits, letters, and special characters; the set
 |-
 | <code>mi</code> || Reads a value from the input and stores it in the I-Cell.
 |-
-| <code>m::<i>n1</i>::<i>n2</i></code> || Reads the values of the tape cells from the inclusive index <code>n1</code> to the inclusive index <code>n2</code> as bits of a binary sequence and stores its decimal value in the I-Cell. The effect is undefined if any of the source cells carries the value 2; it is, natheless, recommended to treat this case analogously to a digit of 1. The index <code>n1</code> must be less than or equal to <code>n2</code>, otherwise an error will be thrown. Do not forget that <code>n1</code> defines the least significant bit (LSB) of the resulting decimal number's bit sequence, while <code>n2</code> expresses its most significant bit (MSB).
+| <code>m::𝑛1::𝑛2</code> || Reads the values of the tape cells from the inclusive index <code>n1</code> to the inclusive index <code>n2</code> as bits of a binary sequence and stores its decimal value in the I-Cell. The effect is undefined if any of the source cells carries the value 2; it is, natheless, recommended to treat this case analogously to a digit of 1. The index <code>n1</code> must be less than or equal to <code>n2</code>, otherwise an error will be thrown. Do not forget that <code>n1</code> defines the least significant bit (LSB) of the resulting decimal number's bit sequence, while <code>n2</code> expresses its most significant bit (MSB).
 |-
-| <code>z::<i>n1</i>::<i>n2</i></code> || Reads the number stored in the I-Cell and transfers the bits of its binary representation into the tape cells starting at the inclusive index <code>n1</code> and extending to the inclusive index <code>n2</code>. The index <code>n1</code> must be less than or equal to <code>n2</code>, otherwise an error will be thrown. Do not forget that <code>n1</code> defines the least significant bit (LSB) of the converted decimal number's bit sequence, while <code>n2</code> expresses its most significant bit (MSB).
+| <code>z::𝑛1::𝑛2</code> || Reads the number stored in the I-Cell and transfers the bits of its binary representation into the tape cells starting at the inclusive index <code>n1</code> and extending to the inclusive index <code>n2</code>. The index <code>n1</code> must be less than or equal to <code>n2</code>, otherwise an error will be thrown. Do not forget that <code>n1</code> defines the least significant bit (LSB) of the converted decimal number's bit sequence, while <code>n2</code> expresses its most significant bit (MSB).
 |}
-
 
 = Control Flow =
 
@@ -96,15 +93,15 @@ Each of the five loop variants depends upon a certain configuration of the syste
 ! Control structure
 ! Activation/Condition
 |-
-| <code>(<i>x</i>)</code> || The code <i>x</i> will be executed if the current cell value equals 0, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
+| <code>(𝑥)</code> || The code <i>x</i> will be executed if the current cell value equals 0, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
 |-
-| <code>{<i>x</i>}</code> || The code <i>x</i> will be executed if the current cell value equals 1, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
+| <code>{𝑥}</code> || The code <i>x</i> will be executed if the current cell value equals 1, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
 |-
-<code>&lt;<i>x</i>&gt;</code> || The code <i>x</i> will be executed if the value of the I-Cell does not equal 0, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
+| <code><𝑥></code> || The code <i>x</i> will be executed if the value of the I-Cell does not equal 0, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
 |-
-| <code>/<i>x</i>\</code> || The code <i>x</i> will be executed if the current cell value equals 2, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
+| <code>/𝑥\</code> || The code <i>x</i> will be executed if the current cell value equals 2, otherwise the code will be skipped. <i>x</i> will always be executed if the current cell's value equals 2.
 |-
-| <code>[<i>x</i>]</code> || There is a random chance of 50 % that the code <i>x</i> will be executed, otherwise it will be skipped. Conceptually, if there exists a function <code>Rnd(n)</code>, which returns for any positive, non-zero integer number <code>n</code> a randomly or pseudorandomly chosen non-negative integer value in the range [0, <code>n</code>-1], the code <i>x</i> will be executed if and only if <code>Rnd(2)</code> equals 1. The quality and nature of the underlying random selection is not subject to further regulation. <i>x</i> will always be executed if the current cell's value equals 2.
+| <code>[𝑥]</code> || There is a random chance of 50 % that the code <i>x</i> will be executed, otherwise it will be skipped. Conceptually, if there exists a function <code>Rnd(n)</code>, which returns for any positive, non-zero integer number <code>n</code> a randomly or pseudorandomly chosen non-negative integer value in the range [0,<code>n</code>-1], the code <i>x</i> will be executed if and only if <code>Rnd(2)</code> equals 1. The quality and nature of the underlying random selection is not subject to further regulation. <i>x</i> will always be executed if the current cell's value equals 2.
 |}
 
 = References =
