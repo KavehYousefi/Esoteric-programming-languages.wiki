@@ -24,7 +24,7 @@ If an operation performed upon a cell would cause a transgression of the valid r
 
 ''n'' = ''n'' modulo 3
 
-The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c_0</i> to <i>c_n</i>, the resulting bit sequence amounts to 2^{0} * <i>c_0</i>, 2^{1} * <i>c_1</i>, …, 2^{n} * <i>c_n</i>. This convention affects in particular the instructions
+The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c_0</i>, <i>c_1</i>, …, <i>c_n</i>, the resulting bit sequence amounts to 2<sup>0</sup> * <i>c_0</i>, 2<sup>1</sup> * <i>c_1</i>, …, 2<sup><i>n</i></sup> * <i>c_n</i>. This convention affects in particular the instructions
 <code>m::𝑛1::𝑛2</code>
 and
 <code>z::𝑛1::𝑛2</code>,
@@ -108,6 +108,27 @@ Each of the five loop variants depends upon a certain configuration of the syste
 |-
 | <code>[𝑥]</code> || There is a random chance of 50% that the code <code>x</code> will be executed, otherwise it will be skipped. Conceptually, if there exists a function <code>Rnd(n)</code>, which returns for any positive, non-zero integer number <code>n</code> a randomly or pseudorandomly chosen non-negative integer value in the range [0,<code>n</code>-1], the code <code>x</code> will be executed if and only if <code>Rnd(2)</code> equals 1. The quality and nature of the underlying random selection is not subject to further regulation. <code>x</code> will always be executed if the current cell's value equals 2.
 |}
+
+= Lacunae in the Specification =
+
+Cases of unspecified or underspecified formulations in the RCEM documentation have perforce been mended by aid of assumptions. This encompasses, among other things, the handling of the special “maybe” value two (2) as a tape cell content in circumstances which necessitate a tape section's interpretation as a binary sequence. The choice has been to treat the number two analogously to a one (1).
+
+Furthermore, decrementing a tape cell currently storing a value of zero (0) or accepting user input interpretable as a negative number, which would violate the valid ternary range of [0, 2] akin to an increment aboon the upper bound, cannot be ascertained with perfect confidence to rely upon the same, or even a similar, formula stated in the documentation in accordance with the sense of:
+  cellValue = cellValue % 3
+Whether the ultimate cell value should be a “wrapped around” version of the raw new value, or the deduction be simply ignored so as to halt at zero, cannot be decided upon conclusively. The latter case has been chosen in this implementation as canonical.
+
+In a very like consideration, the I-Cell remains dubious in regard to its negative manifestation. It is true that no limits are defined on either laterality of its numeric gamut, yet two cases elude concrete specification for values less than zero:
+<ol>
+  <li>If intent on transferring the decimal I-Cell value to the tape, the binary representation of a negative base-10 quantity ought to be assumed in one of several possible ways, the two most popular of which are the two's complement and the one's complement, the former more widespread in use.</li>
+  <li>If intent on printing the I-Cell content as an ASCII character, a negative value does not map to any valid output.</li>
+</ol>
+The second point of dispute, involving the ASCII output, reaches into the positive direction with values larger than 255 being formally not specified as fit for the range. However, a translation by wrapping around any decimal value <i>n</i>, intended to be translated into its ASCII counterpart, using the formula
+  n_new = n modulo 256
+at least caters for a reasonable solution to this contention.
+
+In order to fixate the specification, we apportion the principles of least astonishment to the first issue by assuming a two's complement as the standardized representation for any decimal number, positive, zero, or negative. Nevertheless, in the current iteration of the implementation no provisions are made to encode, decode or check the I-Cell value's sign, adhering to simplicity athwart the benefit of robustness. In corollary, a negative number is transferred upon the tape as accorded by the Common Lisp system.
+
+The second predicament concurs with the notions and compromises explicated above by foregoing a particular handling of problematic values in the version of the program at hand. It is expected that an error, originating in the Common Lisp implementation's native library, is signaled for a non-negative character code.
 
 = References =
 
