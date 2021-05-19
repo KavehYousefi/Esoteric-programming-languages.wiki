@@ -7,7 +7,7 @@ The RCEM system's constituents embrace a tape of infinite size composed of terna
 
 == The Tape ==
 
-The tape realizes the concept of an infinite series of cells, accessible by means of a subscript or index, which is specified by a signed integer number. While not being restricted to a concrete enumeration scheme, adjacency among cells is expressed in subsequent application of indices: A cell <i>c_i</i>, located at the index ''i'', is an immediate successor to the cell <i>c_{i-1}</i>, and an immediate predecessor to the cell <i>c_{i+1}</i>. Each cell can hold at an instant one of the ternary values 0, 1, or 2; the initial value defaults to 0. The following interpretation is allotted to the three possible digits, or <i>trits</i> (singular <i>trit</i>):
+The tape realizes the concept of an infinite series of cells, accessible by means of a subscript or index, which is specified by a signed integer number. While not being restricted to a concrete enumeration scheme, adjacency among cells is expressed in subsequent application of indices: A cell <i>c<sub>i</sub></i>, located at the index <i>i</i>, is an immediate successor to the cell <i>c<sub>i-1</sub></i>, and an immediate predecessor to the cell <i>c<sub>i+1</sub></i>. Each cell can hold at an instant one of the ternary values 0, 1, or 2; the initial value defaults to 0. The following interpretation is allotted to the three possible digits, or <i>trits</i> (singular <i>trit</i>):
 
 {| class="wikitable"
 ! Value
@@ -20,11 +20,11 @@ The tape realizes the concept of an infinite series of cells, accessible by mean
 | 2 || Represents the “maybe” value. Its presence in the current cell at the time of a loop's entrance condition check always ensures the iteration's instigation.
 |}
 
-If an operation performed upon a cell would cause a transgression of the valid range [0,2], the cell value ''n'' must be adjusted using the modulo operator in order to re-occupy the prescribed bounds, which is done by setting
+If an operation performed upon a cell would cause a transgression of the valid range [0,2], the cell value <i>n</i> must be adjusted using the modulo operator in order to re-occupy the prescribed bounds, which is done by setting
 
-''n'' = ''n'' modulo 3
+  n_trit = n modulo 3
 
-The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c_0</i>, <i>c_1</i>, …, <i>c_n</i>, the resulting bit sequence amounts to 2<sup>0</sup> * <i>c_0</i>, 2<sup>1</sup> * <i>c_1</i>, …, 2<sup><i>n</i></sup> * <i>c_n</i>. This convention affects in particular the instructions
+The tape in its role as a conditory to the binary digits 0 and 1, even if augmented by an ambiguous third “maybe” value 2, permits its construe as an infinite stream of bits. If used in the manner of a binary sequence, the tape cells are to be regarded as increasing from the least significant to the most significant bit — or reformulated: the higher a cell's position, the higher its bit's value. Given the cells <i>c<sub>0</sub></i>, <i>c<sub>1</sub></i>, …, <i>c<sub>n</sub></i>, the resulting bit sequence amounts to 2<sup>0</sup> &middot; <i>c<sub>0</sub></i>, 2<sup>1</sup> &middot; <i>c<sub>1</sub></i>, …, 2<sup><i>n</i></sup> &middot; <i>c<sub>n</sub></i>. This convention affects in particular the instructions
 <code>m::𝑛1::𝑛2</code>
 and
 <code>z::𝑛1::𝑛2</code>,
@@ -114,7 +114,7 @@ Each of the five loop variants depends upon a certain configuration of the syste
 Cases of unspecified or underspecified formulations in the RCEM documentation have perforce been mended by aid of assumptions. This encompasses, among other things, the handling of the special “maybe” value two (2) as a tape cell content in circumstances which necessitate a tape section's interpretation as a binary sequence. The choice has been to treat the number two analogously to a one (1).
 
 Furthermore, decrementing a tape cell currently storing a value of zero (0) or accepting user input interpretable as a negative number, which would violate the valid ternary range of [0, 2] akin to an increment aboon the upper bound, cannot be ascertained with perfect confidence to rely upon the same, or even a similar, formula stated in the documentation in accordance with the sense of:
-  cellValue = cellValue % 3
+  cellValue_new = cellValue % 3
 Whether the ultimate cell value should be a “wrapped around” version of the raw new value, or the deduction be simply ignored so as to halt at zero, cannot be decided upon conclusively. The latter case has been chosen in this implementation as canonical.
 
 In a very like consideration, the I-Cell remains dubious in regard to its negative manifestation. It is true that no limits are defined on either laterality of its numeric gamut, yet two cases elude concrete specification for values less than zero:
