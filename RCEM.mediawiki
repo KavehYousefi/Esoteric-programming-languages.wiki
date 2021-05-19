@@ -40,6 +40,11 @@ The I-Cell may be utilized on those occasions where a binary representation lack
 
 Instructions in RCEM consist of digits, letters, and special characters; the set is fixed, custom operations cannot be defined. It resides as a peculiarity in the syntax that operations expecting a single argument are not especially separated by this succeeding piece of information, whereas those of dyadic nature prefix their argument section with two colons (<code>::</code>).
 
+The instruction set can be discriminated into three areas of responsibilities:
+* Operations which query or modify the current tape cell.
+* Operations which query or modify the I-Cell.
+* Operations which communicate between the current tape cell and the I-Cell, adjoining both of the former two categories.
+
 {| class="wikitable"
 ! Command
 ! Meaning
