@@ -102,9 +102,9 @@ Each of the five loop variants depends upon a certain configuration of the syste
 |-
 | <code>{𝑥}</code> || The code <code>x</code> will be executed if the current cell value equals 1, otherwise the code will be skipped. <code>x</code> will always be executed if the current cell's value equals 2.
 |-
-| <code><𝑥></code> || The code <code>x</code> will be executed if the value of the I-Cell does not equal 0, otherwise the code will be skipped. <code>x</code> will always be executed if the current cell's value equals 2.
-|-
 | <code>/𝑥\</code> || The code <code>x</code> will be executed if the current cell value equals 2, otherwise the code will be skipped. <code>x</code> will always be executed if the current cell's value equals 2.
+|-
+| <code><𝑥></code> || The code <code>x</code> will be executed if the value of the I-Cell does not equal 0, otherwise the code will be skipped. <code>x</code> will always be executed if the current cell's value equals 2.
 |-
 | <code>[𝑥]</code> || There is a random chance of 50% that the code <code>x</code> will be executed, otherwise it will be skipped. Conceptually, if there exists a function <code>Rnd(n)</code>, which returns for any positive, non-zero integer number <code>n</code> a randomly or pseudorandomly chosen non-negative integer value in the range [0,<code>n</code>-1], the code <code>x</code> will be executed if and only if <code>Rnd(2)</code> equals 1. The quality and nature of the underlying random selection is not subject to further regulation. <code>x</code> will always be executed if the current cell's value equals 2.
 |}
