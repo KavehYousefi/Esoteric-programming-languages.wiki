@@ -128,7 +128,7 @@ at least caters for a reasonable solution to this contention.
 
 In order to fixate the specification, we apportion the principles of least astonishment to the first issue by assuming a two's complement as the standardized representation for any decimal number, positive, zero, or negative. Nevertheless, in the current iteration of the implementation no provisions are made to encode, decode or check the I-Cell value's sign, adhering to simplicity athwart the benefit of robustness. In corollary, a negative number is transferred upon the tape as accorded by the Common Lisp system.
 
-The second predicament concurs with the notions and compromises explicated above by foregoing a particular handling of problematic values in the version of the program at hand. It is expected that an error, originating in the Common Lisp implementation's native library, is signaled for a non-negative character code.
+The second predicament concurs with the notions and compromises explicated above by foregoing a particular handling of problematic values in the version of the program at hand. It is expected that an error, originating in the Common Lisp implementation's native library, is signaled for a negative character code.
 
 = References =
 
