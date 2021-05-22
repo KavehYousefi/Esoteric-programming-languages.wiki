@@ -130,6 +130,8 @@ In order to fixate the specification, we apportion the principles of least aston
 
 The second predicament concurs with the notions and compromises explicated above by foregoing a particular handling of problematic values in the version of the program at hand. It is expected that an error, originating in the Common Lisp implementation's native library, is signaled for a negative character code.
 
+The bilaterally infinite nature of the tape conditions the inquiry about the initial state of the current cell pointer. Its position in the tape is not explicitly stated in the specification; hence, by conventions relating to analogous cases involving array and list handling, the pointer shall at the start of the program point to the position zero (0). This choice is justified by the median location of the zero value amidst the two unbounded expansions, as well as the special role of this index in referring to the first element in most sequences.
+
 = References =
 
 [https://esolangs.org/wiki/RCEM RCEM - Esolang]
