@@ -114,7 +114,7 @@ Each of the five loop variants depends upon a certain configuration of the syste
 Cases of unspecified or underspecified formulations in the RCEM documentation have perforce been mended by aid of assumptions. This encompasses, among other things, the handling of the special “maybe” value two (2) as a tape cell content in circumstances which necessitate a tape section's interpretation as a binary sequence. The choice has been to treat the number two analogously to a one (1).
 
 Furthermore, decrementing a tape cell currently storing a value of zero (0) or accepting user input interpretable as a negative number, which would violate the valid ternary range of [0, 2] akin to an increment aboon the upper bound, cannot be ascertained with perfect confidence to rely upon the same, or even a similar, formula stated in the documentation in accordance with the sense of:
-  cellValue_new = cellValue % 3
+  cellValue_new = cellValue modulo 3
 Whether the ultimate cell value should be a “wrapped around” version of the raw new value, or the deduction be simply ignored so as to halt at zero, cannot be decided upon conclusively. The latter case has been chosen in this implementation as canonical.
 
 In a very like consideration, the I-Cell remains dubious in regard to its negative manifestation. It is true that no limits are defined on either laterality of its numeric gamut, yet two cases elude concrete specification for values less than zero:
