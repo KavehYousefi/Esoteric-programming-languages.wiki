@@ -34,11 +34,10 @@ The Coeus instruction set is bifurcated into two categories of constructs: one s
 |-
 | <code>g𝑋</code> || Sets the value of register 𝑋 to <i>n</i>, where A = k&middot;𝑋<sup>n</sup> and 𝑋 does not divide k. This effectively computes the logarithm of A to the base 𝑋, that is, 𝑋 = log<sub>𝑋</sub>A.
 |-
-| <code>h𝑋</code> || Queries a user input and stores it in the register 𝑋.
+| <code>h𝑋</code> || Queries a user input and stores it in the register 𝑋. The input must be a real number, otherwise an error is signaled.
 |-
 | <code>[𝑋𝑌][𝑚][𝑛]</code> || Starts a new subprogram 𝑠, lets 𝑠 process the command sequence 𝑚, and waits until 𝑠 terminates; then repeats the commands 𝑛 in the main program 𝑝 until the register 𝑠.𝑌 of subprogram 𝑠 equals the register 𝑝.𝑋 of the main program.
 |}
-
 
 == Iteration ==
 
