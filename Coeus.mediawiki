@@ -1,14 +1,30 @@
 
-'''Coeus''' is an esoteric programming language introduced by the user ''Tetrapyronia'' in 2020. The language operates upon one or more programs, each endowed with four registers as numerical storages. A fixed set of commands and one iteration construct are defined.
+'''Coeus''' is an esoteric programming language introduced by the [https://esolangs.org/wiki/Main_Page Esolang] user ''Tetrapyronia'' in 2020. The language operates upon one or more programs, each endowed with four registers as numerical storages. A fixed set of commands and one iteration construct are defined.
 
 
-
-= History and Overview =
+= History =
 
 Coeus has been introduced on [https://esolangs.org/wiki/Main_Page Esolang] on October 2, 2020 by the community user Tetrapyronia. The esoteric programming language is described as a derivation of concepts promulgated by [https://esolangs.org/wiki/Collatz_function#Reduction_to_3-cell_brainfuck 3-cell brainfuck], itself a constricted version of [https://esolangs.org/wiki/Brainfuck brainfuck] operating on three cells, each storing one non-negative number of no upper bound.
 
-Coeus defines a program as an entity of four real-numbered registers, enumerated by the identifiers ''A'', ''B'', ''C'', and ''D''. At the time of a program's creation, register ''A'' is set to the initial value one (1), while the other three registers ''B'', ''C'', and ''D'' assume a default of zero (0).
 
+= Architecture =
+
+Coeus defines a program as an entity of four real-numbered registers, enumerated by the identifiers ''A'', ''B'', ''C'', and ''D''. At the time of a program's creation, register ''A'' is set to the initial value one (1), while the other three registers ''B'', ''C'', and ''D'' assume a default of zero (0). Commands exist to operate upon these registers, including a repetition construct which incites a subprogram for execution.
+
+
+= Syntax =
+
+Coeus employs a subset of ASCII characters for its representation of statements: <code>abcdefghABCD[]</code>, discriminating betwixt lowercase and uppercase letters. All simple commands are represented by a compound of two characters, the first being the command name as a member of the set <code>abcdefgh</code>, the second belonging to the register names <code>A</code>, <code>B</code>, <code>C</code>, or <code>D</code>. The only iteration construct deviates from this convention by its more convoluted composite structure. Multiple statements per program are homologated, with no separating entity necessitated.
+
+The Coeus syntax can expressed in the Extended Backus-Naur form (EBNF) as follows:
+
+  commandList       := { command } ;
+  command           := simpleCommand
+                     | subprogramCommand ;
+  simpleCommand     := commandName, registerName ;
+  subprogramCommand := "[", registerName, registerName, "]", "[", commandList, "]", "[", commandList, "]" ;
+  commandName       := "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" ;
+  registerName      := "A" | "B" | "C" | "D" ;
 
 
 = Instructions =
