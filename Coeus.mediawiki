@@ -55,6 +55,33 @@ The Coeus instruction set is bifurcated into two categories of constructs: one s
 | <code>[𝑋𝑌][𝑚][𝑛]</code> || Starts a new subprogram 𝑠, lets 𝑠 process the command sequence 𝑚, and waits until 𝑠 terminates; then repeats the commands 𝑛 in the main program 𝑝 until the register 𝑠.𝑌 of subprogram 𝑠 equals the register 𝑝.𝑋 of the main program.
 |}
 
+== Logarithm Command <code>g𝑋</code> ==
+
+The command <code>g𝑋</code> modifies the specified register, designated by <code>𝑋</code>, to the value <i>n</i>, where holds:
+
+A = k·𝑋<sup>n</sup>
+
+This formula seems to be based upon the definition of the logarithm (<i>log</i>), whence it can be derived. The logarithm itself can be derived by the exponentiation operation
+
+x = b<sup>y</sup>
+
+involving the base <i>b</i>, exponent <i>y</i>, and result <i>x</i>, to become
+
+y = log<sub>b</sub>(x)
+
+with <i>y</i> denoting the logarithm value.
+
+Mapping these mathematical terms to the symbols of the Coeus programming language, we obtain:
+* The base <i>b</i> maps to Coeus' current value of the destination register 𝑋.
+* The logarithm argument <i>x</i> maps to Coeus' register A.
+* The exponent <i>y</i> maps to Coeus' new value of the destination register <i>n</i>.
+
+In order to retrieve the desired value <i>n</i>, being the new value of the register 𝑋, we must apply the logarithm:
+
+n = log<sub>𝑋</sub>(A)
+
+The role of the constant <i>k</i> is yet subject to further investigations.
+
 == Iteration ==
 
 Two significant aspects reside in the instruction <code>[𝑋𝑌][𝑚][𝑛]</code>: Imprimis, the only command capable of iteration is manifested in it; additionally, the only command reliant upon the creation of a subprogram is represented by it. Regarded in its first role, it also caters for the special case of a repetition transforming into a conditional, or <i>if</i>, statement.
