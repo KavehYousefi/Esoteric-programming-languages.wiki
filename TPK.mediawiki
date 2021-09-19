@@ -46,7 +46,7 @@ Imprimis, the constraint regarding real-valued input may be alleviated for syste
 
 For systems impounded to numeric output only, the error signaling, whether by a condition mechanism or visual display, can be substituted by the sentinel value 999.
 
-An utter lack of input and output facilities may be countered by providing the input sequence <i>a</i> through over means, or even pretending its external provision while literally composing the data. The output messages' lacuna will then be rectified with the help of a dedicated result vector of 22 elements <i>b = (b<sub>1</sub>, b<sub>2</sub>, …, b<sub>22</sub>)</i>. Objects at odd indices, namely <i>b<sub>1</sub>, b<sub>3</sub>, b<sub>5</sub>, b<sub>7</sub>, b<sub>9</sub>, b<sub>11</sub></i>, contain copies of the input data of <i>a</i>; the second moeity, comprising the eleven even-indexed places <i>b<sub>2</sub>, b<sub>4</sub>, b<sub>6</sub>, b<sub>8</sub>, b<sub>10</sub></i>, carry the result values for the preceding odd-indexed input elements. The structure hence conforms to: <i>b = (a<sub>1</sub>, f(a<sub>1</sub>), a<sub>2</sub>, f(a<sub>2</sub>), …, a<sub>11</sub>, f(a<sub>11</sub>))</i>. In conformance with the above stated sentinel for overflows, an inflicted function result in <i>b</i> is set to 999.
+An utter lack of input and output facilities may be countered by providing the input sequence <i>a</i> through over means, or even pretending its external provision while literally composing the data. The output messages' lacuna will then be rectified with the help of a dedicated result vector of 22 elements <i>b = (b<sub>1</sub>, b<sub>2</sub>, …, b<sub>22</sub>)</i>. Objects at odd indices, namely <i>b<sub>1</sub>, b<sub>3</sub>, b<sub>5</sub>, b<sub>7</sub>, b<sub>9</sub>, b<sub>11</sub>, b<sub>13</sub>, b<sub>15</sub>, b<sub>17</sub>, b<sub>19</sub>, b<sub>21</sub></i>, contain copies of the input data of <i>a</i>; the second moeity, comprising the eleven even-indexed places <i>b<sub>2</sub>, b<sub>4</sub>, b<sub>6</sub>, b<sub>8</sub>, b<sub>10</sub>, b<sub>12</sub>, b<sub>14</sub>, b<sub>16</sub>, b<sub>18</sub>, b<sub>20</sub></i>, carry the result values for the preceding odd-indexed input elements. The structure hence conforms to: <i>b = (a<sub>1</sub>, f(a<sub>1</sub>), a<sub>2</sub>, f(a<sub>2</sub>), …, a<sub>11</sub>, f(a<sub>11</sub>))</i>. In conformance with the above stated sentinel for overflows, an inflicted function result in <i>b</i> is set to 999.
 
 Finally, the overflow behavior, if not achievable by a system under the conditions limned in the pseudocode, for instance by reporting an exceptional situation or returning a special entity such as <i>infinity</i> (&infin;) or <i>not a number</i> (NaN), can be simulated by choice of a certain threshold whose transgression will be regarded tantamount to an unsound occasion. Knuth and Pardo established the constant integer value 400 as the supremum for a function result of <i>f(x)</i>, above which an overflow shall be imputed.
 
@@ -55,13 +55,75 @@ Finally, the overflow behavior, if not achievable by a system under the conditio
 The TPK program inquires into several features of programming languages, either proving their existence or divulging their absence, demarcating in the former case the extent or limitations.
 
 <ul>
-  <li><strong>Collections:</strong> The vector <code>a</code> imposes the necessity to maintain a fixed-size data sequence capable of random read and write access. While no essential requirement, tenability resides in the assumption that the collection concords to insertion ordering.</li>
-  <li><strong>Iteration:</strong> Both the data initialization and its processing depend upon iterating the vector <code>a</code>. The ordained programming language thus must supply a construct for repeated execution of arbitrary code. The fashion of its realization — whether by specialized access of the iterated constructor or coincidental means — offers more detailed intelligence on the language capabilities.</li>
-  <li><strong>Custom routines:</strong> Depending upon the language's repertoire, the code section <code>f</code> can be defined as a function, procedure, or other instruction storage, additionally requiring arguments, local, or globally operating data for input and output. <i>COBOL</i>, for example, while permitting the definition of procedures, is restricted to global variables in its <i>working-storage section</i>, coercing input and output to flow along these channels. In languages destitute of instruction modularization the code must perforce be stated in-line in the location of its necessity.</li>
-  <li><strong>Functional objects:</strong> The repeatedly invoked function <code>f</code> commits in the most general case to a functional object, inducible into the program as a parameter. If a programming language is capable of supporting higher-order functions, same capability can be demonstrated in this locus. A design thus endowed expresses a more flexible view on instruction definitions. <i>Common Lisp</i> belongs to the languages able to accept functions as parameters.</li>
-  <li><strong>Input:</strong> In order to initialize the vector <code>a</code> a facility must exist to import user-supplied data. If interactive features elude the language's compass, either parametrization or, in the most primitive case, literal element statement must be adduced. A transcription is necessitated from the nature of the user input value to the real number domain defined as the sequence element type.</li>
-  <li><strong>Output:</strong> The program reaction to processing elements of the vector <code>a</code> is transmitted to an output conduit. In corollary, some type of communication from the machine to the user ought to be reserved. In the face of lacking textual output, a numeric sentinel of 999 is allowed to simulate the error signaling. Disrespondency to this requirement can be alleviated by storing this particular value in a second result sequence, corresponding to the input data <i>a</i>.</li>
-  <li><strong>Error handling:</strong> The original description of the TPK algorithm concurs on the reaction to success and failure on operation upon the data in <code>a</code>. Languages granted more sophisticated error handling mechanisms may substitute the failure message by signaling the condition according to the available means.</li>
+  <li>
+    <strong>Collections:</strong>
+    <ul>
+      <li>
+        Purpose: Demonstrate the ability to store ordered, randomly accessible numeric data.
+      </li>
+      <li>
+        Description: The vector <code>a</code> imposes the necessity to maintain a fixed-size data sequence capable of random read and write access. While no essential requirement, tenability resides in the assumption that the collection concords to insertion ordering.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Iteration:</strong>
+    <ul>
+      <li>
+        Purpose: Test the repetition facility.
+      </li>
+      <li>
+        Description: Both the data initialization and its processing depend upon iterating the vector <code>a</code>. The ordained programming language thus must supply a construct for repeated execution of arbitrary code. The fashion of its realization — whether by specialized access of the iterated constructor or coincidental means — offers more detailed intelligence on the language capabilities.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Custom routines:</strong>
+    <ul>
+      <li>
+        Purpose: Demonstrate the capability to define custom routines.
+      </li>
+      <li>
+        Depending upon the language's repertoire, the code section <code>f</code> can be defined as a function, procedure, or other instruction storage, additionally requiring arguments, local, or globally operating data for input and output. <i>COBOL</i>, for example, while permitting the definition of procedures, is restricted to global variables in its <i>working-storage section</i>, coercing input and output to flow along these channels. In languages destitute of instruction modularization the code must perforce be stated in-line in the location of its necessity.
+      </li>
+      <li>
+        <strong>Additional note — functional objects:</strong> The repeatedly invoked function <code>f</code> commits in the most general case to a functional object, inducible into the program as a parameter. If a programming language is capable of supporting higher-order functions, same capability can be demonstrated in this locus. A design thus endowed expresses a more flexible view on instruction definitions. <i>Common Lisp</i> belongs to the languages able to accept functions as parameters.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Input:</strong>
+    <ul>
+      <li>
+        Purpose: Attest the modes of human-to-machine communication by prompting and accepting numeric data; probe conversion from external formats to internal representations.
+      </li>
+      <li>
+        In order to initialize the vector <code>a</code> a facility must exist to import user-supplied data. If interactive features elude the language's compass, either parametrization or, in the most primitive case, literal element statement must be adduced. A transcription is necessitated from the nature of the user input value to the real number domain defined as the sequence element type.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Output:</strong>
+    <ul>
+      <li>
+        Purpose: Attest the modes of machine-to-human communication by displaying numeric and textual data; probe conversion from internal representations to external formats.
+      </li>
+      <li>
+        The program reaction to processing elements of the vector <code>a</code> is transmitted to an output conduit. In corollary, some type of communication from the machine to the user ought to be reserved. In the face of lacking textual output, a numeric sentinel of 999 is allowed to simulate the error signaling. Disrespondency to this requirement can be alleviated by storing this particular value in a second result sequence, corresponding to the input data <code>a</code>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Error handling:</strong>
+    <ul>
+      <li>
+        Purpose: Explore the inquiry into and reaction to exceptional situations.
+      </li>
+      <li>
+        The original description of the TPK algorithm concurs on the reaction to success and failure on operation upon the data in <code>a</code>. Languages granted more sophisticated error handling mechanisms may substitute the failure message by signaling the condition according to the available means.
+      </li>
+    </ul>
+  </li>
 </ul>
 
 = Sources =
