@@ -1,11 +1,11 @@
 
 == Introduction ==
 
-The <code>TPK</code> algorithm represents a program suitable for testing certain capabilities of programming languages.
+The <code>TPK</code> algorithm represents a program suitable for testing selected capabilities of programming languages.
 
 == History ==
 
-In order to exhibit and juxtapose the characteristics of several historically interesting programming languages in the course of their work <i>The Early Development of Programming Languages</i>, published in 1976, Donald E. Knuth and Luis Trabb Pardo introduced the TPK algorithm. The name itself is established upon a calembour, alluding to the word “typical”.
+In order to exhibit and juxtapose the characteristics of several historically interesting programming languages in the course of their work <i>The Early Development of Programming Languages</i>, published in 1976, Donald E. Knuth and Luis Trabb Pardo introduced the TPK algorithm. The name itself is established upon a calembour, alluding to the word “typical”, probably reflecting the commonality of the involved tasks.
 
 == Concept ==
 
@@ -26,7 +26,7 @@ Expressed in pseudocode, the process can be extracted from below:
       a<sub>i</sub> ← read number from user
     end for
     
-    for i ← 1 to 11
+    for i ← 10 to 1
       let y ← call f(a<sub>i</sub>)
       if y overflows then
         signal error
@@ -41,7 +41,7 @@ Expressed in pseudocode, the process can be extracted from below:
 
 The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accomodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
 
-Imprimis, the constraint regarding real-valued input may alleviated for systems with integers as only numeric objects to resort to the native type.
+Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
 
 For systems impounded to numeric output only, the error signaling, whether by a condition mechanism or visual display, can be substituted by the sentinel value 999.
 
