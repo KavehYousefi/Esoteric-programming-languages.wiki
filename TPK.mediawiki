@@ -42,7 +42,7 @@ end procedure
 
 The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accomodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
 
-Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
+Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. A ramification of the simplified number set, the only operation affected by this modification, <i>sqrt</i>, must be redefined in its specification. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
 
 For systems impounded to numeric output only, the error signaling, whether by a condition mechanism or visual display, can be substituted by the sentinel value 999.
 
@@ -55,6 +55,17 @@ Finally, the overflow behavior, if not achievable by a system under the conditio
 The TPK program inquires into several features of programming languages, either proving their existence or divulging their absence, demarcating in the former case the extent or limitations.
 
 <ul>
+  <li>
+    <strong>Floating-point numbers:</strong>
+    <ul>
+      <li>
+        Purpose: Exhibit the faculty of handling floating-point numbers.
+      </li>
+      <li>
+        Description: All data subject to storage and transfer is defined in terms of real numbers, also known as floating-point values. Ensuing from this, an implementing programming language requires access to the respective representation. Languages and systems eschewing this set may yet be able to fulfil the less potent integer variant of the TPK algorithm.
+      </li>
+    </ul>
+  </li>
   <li>
     <strong>Collections:</strong>
     <ul>
@@ -73,7 +84,7 @@ The TPK program inquires into several features of programming languages, either 
         Purpose: Test the repetition facility.
       </li>
       <li>
-        Description: Both the data initialization and its processing depend upon iterating the vector <code>a</code>. The ordained programming language thus must supply a construct for repeated execution of arbitrary code. The fashion of its realization — whether by specialized access of the iterated constructor or coincidental means — offers more detailed intelligence on the language capabilities.
+        Description: Both the data initialization and its processing depend upon iterating the vector <code>a</code>. The ordained programming language thus must supply a construct for repeated execution of arbitrary code. The fashion of its realization — whether by specialized access of the iterated constructor, thus directly traversing the collection, or coincidental means, such as integer variables as indices — offers more detailed intelligence on the language capabilities. Supplementing the fact of its existence, navigation in the reverse direction — from a collection tail to its head, or from a larger index descending to a lower —, is included in TPK.
       </li>
     </ul>
   </li>
