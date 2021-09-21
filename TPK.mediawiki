@@ -67,6 +67,17 @@ The TPK program inquires into several features of programming languages, either 
     </ul>
   </li>
   <li>
+    <strong>Arithmetic operations:</strong>
+    <ul>
+      <li>
+        Purpose: Test the provision of arithmetic operations.
+      </li>
+      <li>
+        Description: A set of basic and extended arithmetic operations is required to satisfy the algorithm: addition, multiplication, square root calculation, exponentiation, and obtention of the absolute value. The deployment or implementation thereof attests the language's practical nature. Considering the original formulation for real-typed values, the is basically laid upon floating-point arithmetic. Supplementing these instructions, comparison operators, exemplified in <i>greater than</i> and, in explicit iteration control involving the indexing variable, <i>equal</i> and <i>less than</i>, are necessitated.
+      </li>
+    </ul>
+  </li>
+  <li>
     <strong>Collections:</strong>
     <ul>
       <li>
@@ -74,6 +85,17 @@ The TPK program inquires into several features of programming languages, either 
       </li>
       <li>
         Description: The vector <code>a</code> imposes the necessity to maintain a fixed-size data sequence capable of random read and write access. While no essential requirement, tenability resides in the assumption that the collection concords to insertion ordering.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <strong>Variables and parameters:</strong>
+    <ul>
+      <li>
+        Purpose: Check availability of variables and parameters.
+      </li>
+      <li>
+        Description: Several uses of variables accompany the algorithm. Beside the general occasions as references to the array <code>a</code>, “global” to the TPK procedure, <code>y</code> operates strictly locally in a loop body. An iteration variable, <code>i</code>, is intended chiefly as an array traversal mechanism, bound in close conceptual proximity to the loop control. Despite the Procrustean specification of all these varieties in Knuth's and Pardo's original algorithm description, many especially modern programming languages discriminate the three cases at least partially — local/global, iteration driver, and iteration body variables. Further, the special case of parameters as “input variables” inhabits the auxiliary function <code>f</code> in the form of its only argument <code>t</code>.
       </li>
     </ul>
   </li>
