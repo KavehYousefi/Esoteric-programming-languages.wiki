@@ -14,13 +14,20 @@ Expressed in pseudocode, the process can be extracted from below:
 
 <source>
 { The function to apply on each element of sequence "a". }
-{ Note that f is defined as f:real→real, that is,        }
-{ t ∈ real and f(t) ∈ real.                              }
 function f(t)
-  return sqrt(abs (t)) + 5 * t^3
+  INPUT:
+    t ∈ real
+  OUTPUT:
+    y ∈ real
+  let y ← sqrt(abs(t)) + 5 · t³
+  return y
 end function
 
 procedure TPK ()
+  INPUT:
+    None.
+  OUTPUT:
+    None.
   let (a[1], a[2], …, a[11]), with a[i] ∈ real
   
   for i ← 1 up to 11
@@ -157,6 +164,16 @@ The TPK program inquires into several features of programming languages, either 
       </li>
     </ul>
   </li>
+</ul>
+
+= Deficiencies =
+
+As stated in the introductory portion, the TPK algorithm's design specifically targets a certain set of capabilities of programming languages for indagation and qualification. While the selection is relatable, its compass is by some degree culpable of arbitrariness. A few features eluded from capture are enumerated below, forming a list without exhaustion:
+
+<ul>
+  <li><strong>Scope:</strong> The involvement of variables establishes the only occasion where TPK, implicitly, verges on the topic of scopes, a subject not restricted to data but also overlapping instructions.</li>
+  <li><strong>Parameter types:</strong> Covering a wide range of possibilities, of paravaunt significance accounts the distinction of input and output parameters, or “read-only” juxtaposed to “read-and-write” inputs to a custom routine. The <i>C</i> programming language possesses an extensive record of usage regarding the latter by aid of pointers. TPK, in its only function <code>f</code>, demonstrates exclusively the former case.</li>
+  <li><strong>Recursion:</strong> With the inclusion of functions and loops, the compital treatment of recursion as in necessity of the former and in contest with the latter does not integrate into the algorithm's compass.</li>
 </ul>
 
 = Sources =
