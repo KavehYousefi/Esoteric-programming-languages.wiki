@@ -32,7 +32,7 @@ procedure TPK ()
     None.
   OUTPUT:
     None.
-  let (a[1], a[2], …, a[11]), with a[i] ∈ real
+  let a ← (a[1], a[2], …, a[11]), with a[i] ∈ real
   
   for i ← 1 up to 11
     a[i] ← read a number x from user, with x ∈ real
@@ -47,6 +47,37 @@ procedure TPK ()
     end if
   end for
 end procedure
+</source>
+
+The below Common Lisp code offers an exemplary implementation of the algorithm:
+
+<source lang="lisp">
+(declaim (ftype (function (real) real) f))
+(declaim (ftype (function ()     *)    TPK))
+
+(defun f (tee)
+  "Computes a series of rather expensive arithmetic operations involving
+   the parameter TEE and yielding a large result, which is returned."
+  (declare (type real tee))
+  (the real (+ (sqrt (abs tee)) (* 5 (expt tee 3)))))
+
+(defun TPK ()
+  "Implements the TPK algorithm."
+  (let ((a (make-array 11 :element-type 'real :initial-element 0.0)))
+    (declare (type (vector real 11) a))
+    
+    ;; Initialize the vector "a" with user-supplied data.
+    (loop for i of-type (integer 0 11) from 0 upto 10 by 1 do
+      (setf (svref a i) (read)))
+    
+    ;; Compute the result of the function "f" applied to each element of
+    ;; the vector "a" and reacts appropriately.
+    (loop for i of-type (integer -1 10) from 10 downto 0 by 1 do
+      (let ((y (f (svref a i))))
+        (declare (type real y))
+        (if (> y 400)
+          (format T "~&~a TOO LARGE" i)
+          (format T "~&~a ~a" i y))))))
 </source>
 
 = Variability =
