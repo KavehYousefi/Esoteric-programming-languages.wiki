@@ -2,9 +2,13 @@
 
 The <code>TPK</code> algorithm represents a program suitable for testing selected capabilities of programming languages.
 
-= History =
+= History and Context =
 
 In order to exhibit and juxtapose the characteristics of several historically interesting programming languages in the course of their work <i>The Early Development of Programming Languages</i>, published in 1976, Donald E. Knuth and Luis Trabb Pardo introduced the TPK algorithm. The name itself is established upon a calembour, alluding to the word “typical”, probably reflecting the commonality of the involved tasks.
+
+As an exhibitory tool, the TPK algorithm partakes of a nature innate to all sample programs, that is, the substantiation of a testee's conformance with the established requirements, the most prominent participant of which ought to be the <i>Hello, World!</i> program, already introduced in the year 1974 as a companion to the language <i>B</i>. In the particular field of esoteric programming languages, the <a href="https://esolangs.org/wiki/Category:Program_forms" target="_blank">program forms</a> listing hosted at <a href="https://esolangs.org/wiki/Main_Page" target="_blank">Esolang</a> provides tasks embued with the purpose of proving basic language features as an exposure of pragmatism in the rather debonair context of their occurrence.
+
+TPK differentiates itself by the gamut of traits grazed during a series of operations as variegated as arithmetic, input and output, data structures, and error handling, limining a sophistication not shared by the kinship related of above.
 
 = Concept =
 
@@ -176,7 +180,20 @@ As stated in the introductory portion, the TPK algorithm's design specifically t
   <li><strong>Recursion:</strong> With the inclusion of functions and loops, the compital treatment of recursion as in necessity of the former and in contest with the latter does not integrate into the algorithm's compass.</li>
 </ul>
 
+
+= Conclusion =
+
+Several frailties have been adduced in the choice of tested features. It attends to propriety to consider TPK in the context of its conception and utility. Its deployment was intended to apply to a broad suite of <strong>early</strong> programming languages — anticipated naturally to be of primitive to inchoate substance.
+
+The distinguishment betwixt the manifold variable uses ultimately form an inquiry into opinions, and inclinations even today act as attractor towards or repellents from global or local variables. Multiple values as a language feature frequently deprecate output parameters; lacking of such, records and classes aid as composites in their stead.
+
+Recursion, as an implement the application of which valorizes the extant infrastructure of functions, superimposes, in the face of iteration instructions, a kind of “luxurious” facility. Even modern practice frequently eschews recursive solutions for looping constructs, based upon efficiency and comfort. {Footnote: Tail recursion, granted as an indeed more recondite specimen, while able to administer performance gains as compared to the general variant, does neither warrant ubiquitous effectivity, nor does it levy little of complexity to its device instead of simple recursion or loops.}
+
+The TPK algorithm, while destitute of certain features, accomplishes with respect to contemporary developments still a basic measure of a programming language's usefulness. The modest impositions encumbered upon the candidate's requirements perform <i>a fortiori</i> a deictic function for those languages advancing in the incipient stage of evolution, the epitome of which enumerate esoteric languages.
+
 = Sources =
 
 * Donald E. Knuth, Luis Trabb Pardo, <i>The Early Development of Programming Languages</i>, 1976, page 3–5.
 * https://en.wikipedia.org/wiki/TPK_algorithm
+* https://en.wikipedia.org/wiki/%22Hello,_World!%22_program
+* https://www.bell-labs.com/usr/dmr/www/bintro.html
