@@ -1,0 +1,37 @@
+<code>OREO</code> is an output-only esoteric programming language created by the Esolang user <a href="https://esolangs.org/wiki/User:Kamish" target="_blank">Kamish</a>, belonging to the family of joke languages, and described by a very restricted set of instructions devised to textually represent the combinations of the <i>Oreo</i> cookies' constituents.
+
+
+= Commands =
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>Effect</th>
+      <th>Represented constituent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>RE</code></td>
+      <td>Increases the current cell value by one.</td>
+      <td>Cream</td>
+    </tr>
+    <tr>
+      <td><code>O</code></td>
+      <td>Moves the pointer one cell to the right.</td>
+      <td>Biscuit</td>
+    </tr>
+    <tr>
+      <td><code>&O</code></td>
+      <td>Prints the ASCII character whose code is represented by the current cell's value. The effect is undefined if the value does not map to a valid ASCII character.</td>
+      <td>Biscuit</td>
+    </tr>
+  </tbody>
+</table>
+
+= Sources =
+
+* https://esolangs.org/wiki/OREO
+* https://esolangs.org/wiki/Joke_language_list
+* https://www.oreo.com/
