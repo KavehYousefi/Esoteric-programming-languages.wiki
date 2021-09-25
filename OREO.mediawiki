@@ -5,7 +5,7 @@
 = Concept =
 The OREO programming language belongs to a particular class of esoteric languages known as "joke languages", the members of which are justified primarily or exclusively by virtue of their jocular effects; usefulness accounts for a coincidence at best.
 
-The name OREO is chosen as a euonym in order to allude to the cookie offered by the American company Mondelez International Inc., and reknown for its peculiar structure, being tripartite with two dark biscuits surrounding a white disk composed of cream. The capability to disassemble the three constituents in order to produce various compositions of stacks has entered popular culture.
+The name OREO is chosen as a euonym in order to allude to the cookie offered by the American company Mondelez International Inc., and renown for its peculiar structure, being tripartite with two dark biscuits surrounding a white disk composed of cream. The capability to disassemble the three constituents in order to produce various compositions of stacks has entered popular culture.
 
 The OREO programming language emulates this craft by associating a triplet of commands, called <code>RE</code>, <code>O</code>, and <code>&O</code>, the first one of which describes the cream, while the latter two represent biscuits. The combination of instructions forming a program constructs phrases conceptually visualizing the kinds of various Oreo cookies stackings.
 
