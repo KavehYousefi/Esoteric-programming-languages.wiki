@@ -1,6 +1,6 @@
 = Introduction =
 
-<code>OREO</code> is an output-only esoteric programming language created by the Esolang user <a href="https://esolangs.org/wiki/User:Kamish" target="_blank">Kamish</a>, belonging to the family of joke languages, and described by a very restricted set of instructions devised to textually represent the combinations of the <i>Oreo</i> cookies' constituents.
+<strong>OREO</strong> is an output-only esoteric programming language created by the Esolang user <a href="https://esolangs.org/wiki/User:Kamish" target="_blank">Kamish</a>, belonging to the family of joke languages, and described by a very restricted set of instructions devised to textually represent the combinations of the <i>Oreo</i> cookies' constituents.
 
 = Concept =
 The OREO programming language belongs to a particular class of esoteric languages known as "joke languages", the members of which are justified primarily or exclusively by virtue of their jocular effects; usefulness accounts for a coincidence at best.
@@ -8,6 +8,14 @@ The OREO programming language belongs to a particular class of esoteric language
 The name OREO is chosen as a euonym in order to allude to the cookie offered by the American company Mondelez International Inc., and reknown for its peculiar structure, being tripartite with two dark biscuits surrounding a white disk composed of cream. The capability to disassemble the three constituents in order to produce various compositions of stacks has entered popular culture.
 
 The OREO programming language emulates this craft by associating a triplet of commands, called <code>RE</code>, <code>O</code>, and <code>&O</code>, the first one of which describes the cream, while the latter two represent biscuits. The combination of instructions forming a program constructs phrases conceptually visualizing the kinds of various Oreo cookies stackings.
+
+= Architecture =
+
+An OREO program consists of an infinite tape the cells of which are arranged linearly. At any time, a single cell is memorized as the active or current cell, located under a mobile cursor, the <i>pointer</i>.
+
+Random access to the cells is neither provided nor necessary; navigation from the active cell to its immediate neighbor located dextrally establishes the only mode of locomotion along the tape. In corollary, at least conceptually, a linkage exists betwixt a cell and its successor.
+
+Each cell contains a non-negative integer value, also known as its <i>accumulator</i>. This value might be increased but not decremented. While being destitute of input facilities, the accumulator can be printed to the standard output by interpreting its value as an ASCII character code and writing the corresponding character to the destination conduit.
 
 = Commands =
 
