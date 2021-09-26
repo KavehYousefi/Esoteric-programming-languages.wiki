@@ -21,12 +21,12 @@ Each cell contains a non-negative integer value, also known as its <i>accumulato
 
 A piece of OREO code consists of zero or more commands, each a composite of one or two capital letters or the ampersand symbol <code>&</code>. Whitespaces in the form of spaces, tabs, newlines, linefeeds, and carriage returns are homologated betwixt instructions, but not as interstices of a command name. Any other character is proscribed. In the current iteration, no provisions for comments have been established.
 
-An Extended Backus-Naur form (EBNF) description of OREO grammar is the following:
+An Extended Backus-Naur form (EBNF) description of OREO's grammar is the following:
   
   program     := { command | whitespaces } ;
   command     := "RE" | "O" | "&O" ;
   whitespaces := { whitespace } ;
-  whitespace  := "\r" | "\lf" | "\n" | "\t" ;
+  whitespace  := "\lf" | "\n" | "\r" | "\t" ;
 
 = Commands =
 
