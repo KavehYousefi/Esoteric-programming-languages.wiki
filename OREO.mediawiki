@@ -68,7 +68,7 @@ The language specifications leaves several questions unanswered, including, but 
   <li>
     <p>How is the initial program state defined?</p>
     <p>Most importantly, does an initial tape cell exist or ought such be prepared using the <code>O</code> command?
-    The provided example prepends its code with an "O" command.</p>
+    The provided example prepends its code with an <code>O</code> command.</p>
   </li>
   <li>
     <p>Does an imposition on the valid range for a cell value exist?</p>
@@ -108,19 +108,19 @@ In response to these shortcomings, the following amendments have been adjudged f
           <td>Carriage return</td>
           <td>CR</td>
           <td>13</td>
-          <td>\r</td>
+          <td><code>\r</code></td>
         </tr>
         <tr>
           <td>Linefeed</td>
           <td>LF</td>
           <td>10</td>
-          <td>\lf</td>
+          <td><code>\lf</code></td>
         </tr>
         <tr>
           <td>Newline</td>
           <td>LF</td>
           <td>10</td>
-          <td>\n</td>
+          <td><code>\n</code></td>
         </tr>
         <tr>
           <td>Space</td>
@@ -132,7 +132,7 @@ In response to these shortcomings, the following amendments have been adjudged f
           <td>Horizontal tab</td>
           <td>TAB</td>
           <td>9</td>
-          <td>\t</td>
+          <td><code>\t</code></td>
         </tr>
       </tbody>
     </table>
