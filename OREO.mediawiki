@@ -61,8 +61,88 @@ The instruction set is composed of three commands only:
 
 Obviously, the language is very restricted in the circumference of its capabilities, most conspicuously lacking any input mechanism.
 
+= Lacunae in the Specification =
+
+The language specifications leaves several questions unanswered, including, but not limited to, the following:
+<ol>
+  <li>
+    <p>How is the initial program state defined?</p>
+    <p>Most importantly, does an initial tape cell exist or ought such be prepared using the <code>O</code> command?
+    The provided example prepends its code with an "O" command.</p>
+  </li>
+  <li>
+    <p>Does an imposition on the valid range for a cell value exist?</p>
+    <p>
+      Provided that the initial cell value equals zero, the only modifying command, <code>RE</code>, increases the accumulator, thus excluding negative integers from the gamut. However, by specifying that the cell value can be printed as an ASCII character, it is suggested that a range of [0, 255] may not be violated for this particular purpose. Several possibilities are tenable, for instance:
+      <ol>
+        <li>Permitting an unbridled increase in the accumulator, thus encumbering the programmer with monitoring its sanity.</li>
+        <li>Clamping the accumulator, that is, preventing it from exceeding the maximum ASCII character code 255.</li>
+        <li>Wrapping the accumulator, that is, resetting its value to zero upon transgression of the ASCII maximum 255.</li>
+        <li>Signaling an error upon exceeding the supremum; which is neither corroborated by any passage in the original specification, nor does it concord with potential evolutions of the language, for instance, by permitting arithmetic calculations on arbitrary large numbers in potential successors.</li>
+      </ol>
+    </p>
+  </li>
+  <li>
+    <p>Are whitespace characters, including spaces, tabs, and newlines, homologated in the source code?</p>
+    <p>The only extant example, <i>Hello, world!</i>, suggests such.</p>
+  </li>
+</ol>
+
+In response to these shortcomings, the following amendments have been adjudged for the specification's completion:
+<ul>
+  <li>The program starts with a single zero-valued cell, set as the active one, with any new cell sharing this minimum.</li>
+  <li>The cell value is not restricted to any range and is hence allowed to rise infinitely. The obviation of conflicts with the ASCII character code range constitutes the programmer's onus.</li>
+  <li>
+    Whitespaces betwixt commands are permitted, which encompass exclusively the following:
+    <table>
+      <thead>
+        <tr>
+          <th>Character name</th>
+          <th>ASCII name</th>
+          <th>ASCII code (decimal)</th>
+          <th>Representation or escape sequence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Carriage return</td>
+          <td>CR</td>
+          <td>13</td>
+          <td>\r</td>
+        </tr>
+        <tr>
+          <td>Linefeed</td>
+          <td>LF</td>
+          <td>10</td>
+          <td>\lf</td>
+        </tr>
+        <tr>
+          <td>Newline</td>
+          <td>LF</td>
+          <td>10</td>
+          <td>\n</td>
+        </tr>
+        <tr>
+          <td>Space</td>
+          <td>Space</td>
+          <td>32</td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>Horizontal tab</td>
+          <td>TAB</td>
+          <td>9</td>
+          <td>\t</td>
+        </tr>
+      </tbody>
+    </table>
+    Any other character is inflicted with proscription.
+  </li>
+</ul>
+
 = Sources =
 
 * https://esolangs.org/wiki/OREO
 * https://esolangs.org/wiki/Joke_language_list
+* https://cs.smu.ca/~porter/csc/ref/ascii.html (ASCII character table)
 * https://www.oreo.com/
