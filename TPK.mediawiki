@@ -224,7 +224,10 @@ The TPK algorithm, while destitute of certain features, accomplishes with respec
 
 = Sources =
 
-* Donald E. Knuth, Luis Trabb Pardo, <i>The Early Development of Programming Languages</i>, 1976, page 3–5.
-* https://en.wikipedia.org/wiki/TPK_algorithm
-* https://en.wikipedia.org/wiki/%22Hello,_World!%22_program
-* https://www.bell-labs.com/usr/dmr/www/bintro.html
+Donald E. Knuth, Luis Trabb Pardo, <i>The Early Development of Programming Languages</i>, 1976, page 3–5.
+
+[https://en.wikipedia.org/wiki/TPK_algorithm]
+
+[https://en.wikipedia.org/wiki/%22Hello,_World!%22_program]
+
+[https://www.bell-labs.com/usr/dmr/www/bintro.html]
