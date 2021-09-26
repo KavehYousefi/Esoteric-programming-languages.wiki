@@ -142,7 +142,10 @@ In response to these shortcomings, the following amendments have been adjudged f
 
 = Sources =
 
-* https://esolangs.org/wiki/OREO
-* https://esolangs.org/wiki/Joke_language_list
-* https://cs.smu.ca/~porter/csc/ref/ascii.html (ASCII character table)
-* https://www.oreo.com/
+[https://esolangs.org/wiki/OREO]
+
+[https://esolangs.org/wiki/Joke_language_list]
+
+[https://cs.smu.ca/~porter/csc/ref/ascii.html] (ASCII character table)
+
+[https://www.oreo.com/]
