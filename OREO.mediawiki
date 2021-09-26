@@ -73,7 +73,7 @@ The language specifications leaves several questions unanswered, including, but 
   <li>
     <p>Does an imposition on the valid range for a cell value exist?</p>
     <p>
-      Provided that the initial cell value equals zero, the only modifying command, <code>RE</code>, increases the accumulator, thus excluding negative integers from the gamut. However, by specifying that the cell value can be printed as an ASCII character, it is suggested that a range of [0, 255] may not be violated for this particular purpose. Several possibilities are tenable, for instance:
+      Provided that the initial cell value equals zero, the only modifying command, <code>RE</code>, increases the accumulator, thus excluding negative integers from the gamut. However, by specifying that the cell value can be printed as an ASCII character, it is suggested that a range of [0,255] may not be violated for this particular purpose. Several possibilities are tenable, for instance:
       <ol>
         <li>Permitting an unbridled increase in the accumulator, thus encumbering the programmer with monitoring its sanity.</li>
         <li>Clamping the accumulator, that is, preventing it from exceeding the maximum ASCII character code 255.</li>
