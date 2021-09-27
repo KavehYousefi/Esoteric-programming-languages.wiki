@@ -8,7 +8,7 @@ In order to exhibit and juxtapose the characteristics of several historically in
 
 As an exhibitory tool, the TPK algorithm partakes of a nature innate to all sample programs, that is, the substantiation of a testee's conformance with the established requirements, the most prominent participant of which ought to be the <i>Hello, World!</i> program, already introduced in the year 1974 as a companion to the language <i>B</i>. In the particular field of esoteric programming languages, the <a href="https://esolangs.org/wiki/Category:Program_forms" target="_blank">program forms</a> listing hosted at <a href="https://esolangs.org/wiki/Main_Page" target="_blank">Esolang</a> provides tasks embued with the purpose of proving basic language features as an exposure of pragmatism in the rather debonair context of their occurrence.
 
-TPK differentiates itself by the gamut of traits grazed during a series of operations as variegated as arithmetic, input and output, data structures, and error handling, limining a sophistication not shared by the kinship related of above.
+TPK differentiates itself by the gamut of traits grazed during a series of operations as variegated as arithmetic, input and output, data structures, and error handling, limining a sophistication not shared by the kinship related of above. Upon consideration of the compass and its exclusions, the feature set probed by the algorithm might convey the prima facie assessment of a product of arbitrariness; it is, however, an unalienable requisite to assay the criteria in the context of Knuth's and Pardo's intentions. The authors' work originated in the middle of the 1970s, contemporaneous with the now long deprecated language <i>Algol 60</i>, while the languages under scrutinity were located at the temporal incipience of modern computation — sometimes forty years further into the preterite —, thus not expected to accomplish any more advanced objectives. The settlement for these types of data and instructions was fitted for the circumstances of TPK's conception and purposes.
 
 = Concept =
 
@@ -184,7 +184,7 @@ The TPK program inquires into several features of programming languages, either 
         Purpose: Attest the modes of machine-to-human communication by displaying numeric and textual data; probe conversion from internal representations to external formats.
       </li>
       <li>
-        The program reaction to processing elements of the vector <code>a</code> is transmitted to an output conduit. In corollary, some type of communication from the machine to the user ought to be reserved. In the face of lacking textual output, a numeric sentinel of 999 is allowed to simulate the error signaling. Disrespondency to this requirement can be alleviated by storing this particular value in a second result sequence, corresponding to the input data <code>a</code>.
+        The program reaction to processing elements of the vector <code>a</code> is transmitted to an output conduit. In corollary, some type of communication from the machine to the user ought to be reserved. In the face of lacking textual output, a numeric sentinel of 999 is allowed to simulate the error signaling. Disrespondency to this requirement can be alleviated by storing this particular value in a second result sequence, corresponding to the input data <code>a</code>. In any case a conversion, either implicit by the output instruction itself or explicity through the programmer's effort, from the internal integer index <code>i</code> and real-valued sequence element of <code>a</code> to a visual representation for the display must be exercised.
       </li>
     </ul>
   </li>
@@ -206,7 +206,7 @@ The TPK program inquires into several features of programming languages, either 
 As stated in the introductory portion, the TPK algorithm's design specifically targets a certain set of capabilities of programming languages for indagation and qualification. While the selection is relatable, its compass is by some degree culpable of arbitrariness. A few features eluded from capture are enumerated below, forming a list without exhaustion:
 
 <ul>
-  <li><strong>Scope:</strong> The involvement of variables establishes the only occasion where TPK, implicitly, verges on the topic of scopes, a subject not restricted to data but also overlapping instructions.</li>
+  <li><strong>Scope:</strong> The involvement of variables establishes the only occasion where TPK, implicitly, verges on the topic of scopes, a subject not restricted to data but also overlapping instructions. The material tightly associates with advanced features, such as closures, and whence with philosophies promoted by a language.</li>
   <li><strong>Parameter types:</strong> Covering a wide range of possibilities, of paravaunt significance accounts the distinction of input and output parameters, or “read-only” juxtaposed to “read-and-write” inputs to a custom routine. The <i>C</i> programming language possesses an extensive record of usage regarding the latter by aid of pointers. TPK, in its only function <code>f</code>, demonstrates exclusively the former case.</li>
   <li><strong>Recursion:</strong> With the inclusion of functions and loops, the compital treatment of recursion as in necessity of the former and in contest with the latter does not integrate into the algorithm's compass.</li>
 </ul>
