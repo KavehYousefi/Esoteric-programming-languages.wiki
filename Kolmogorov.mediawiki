@@ -51,14 +51,15 @@ The following description of the grammar in the Extended Backus-Naur Form (EBNF)
 
   
   program              := { comment | statement | expression | whitespaces } ;
+  
   statement            := addStatement
-                       |  assignStatement
-                       |  joinStatement
-                       |  minusStatement
-                       |  outputStatement
-                       |  removeEdgeStatement
-                       |  removeNodeStatement
-                       |  seekStatement ;
+                        | assignStatement
+                        | joinStatement
+                        | minusStatement
+                        | outputStatement
+                        | removeEdgeStatement
+                        | removeNodeStatement
+                        | seekStatement ;
   addStatement         := "+" , address, byteValue ;
   minusStatement       := "-" , address, byteValue ;
   assignStatement      := "a" , expression , expression ;
@@ -68,18 +69,15 @@ The following description of the grammar in the Extended Backus-Naur Form (EBNF)
   removeNodeStatement  := "R" , byteValue ;
   seekStatement        := "s" , address ;
   
-  expression           := byteExpression
-                        | peekExpression
+  expression           := address
+                        | byteValue
                         | inputExpression
-                        | activeNodeExpression ;
-  peekExpression       := "p" , { expression } ;
+                        | peekExpression;
+  peekExpression       := "p" , expression ;
   inputExpression      := "i" ;
-  addressExpression    := activeNodeExpression | byteExpression ;
-  byteExpression       := "\" , byteValue ;
-  activeNodeExpression := "*" ;
   
-  address              := activeNodeExpression | byteValue ;
-  byteValue            := digit , [ digit , [ digit ] ] ;
+  address              := "*" | byteValue ;
+  byteValue            := "\" , digit , [ digit , [ digit ] ] ;
   digit                := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
   
   comment              := '"' , { commentCharacter } , '"' ;
