@@ -30,7 +30,15 @@ An Extended Backus-Naur form (EBNF) description of OREO's grammar is the followi
 
 = Commands =
 
-The instruction set is composed of three commands only:
+The OREO language exhibits a limited gamut of capabilities, providing very rudimentary warklooms for tape traversal, cell modification, and display, yet most conspicuously lacking any input mechanism. The instruction set indeed overlaps three categories of actions, each satisfied with a single exemplar, and thus level with the tally of commands.
+
+<ul>
+  <li><strong>Iterative instructions:</strong> The only possible direction, to the right, is followed by invoking <code>O</code>.</li>
+  <li><strong>Manipulative instructions:</strong> The active cell value can only be increased, at any instant by a quantity of one (1), using the <code>RE</code> command.</li>
+  <li><strong>Interactive instructions:</strong> As an output-only language, OREO permits merely the display of the current cell value — barring from a program user-provided data — by a call to <code>&O</code>.</li>
+</ul>
+
+The available commands together with their effects and contingent apostilles, complemented with the conceptual allusion to the <i>Oreo</i> cookie's parts, are expressed in the following table:
 
 <table>
   <thead>
@@ -58,8 +66,6 @@ The instruction set is composed of three commands only:
     </tr>
   </tbody>
 </table>
-
-Obviously, the language is very restricted in the circumference of its capabilities, most conspicuously lacking any input mechanism.
 
 = Lacunae in the Specification =
 
