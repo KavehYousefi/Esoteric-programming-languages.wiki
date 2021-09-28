@@ -47,6 +47,83 @@ Addresses, on the other hand, actually establish an extension of the byte values
 
 = Instructions =
 
+== Input ==
+
+Description:
+Queries the user for an ASCII character, translates it into its numeric character code, and returns the resulting byte value.
+
+<strong>Input handling:</strong>
+
+With respect to the high likelihood of liability to erroneous inputs, this expression is specified not to fail upon any number of invalid attempts, and rather infinitely to request for an appropriate response.
+
+The byte value range being coincidental to the ASCII code range of [0, 255], the reception of an outlying quantity, especially a Unicode character or a sequence thereof, might be handled in either of two ways:
+<ol>
+  <li>The input character's code is clamped into the byte value range [0, 255].</li>
+  <li>The input character's code is rejected on the ground of its transgression, and the user is prompted for another input.</li>
+</ol>
+
+The former, more lenient policy, despite its tendency to not interrupt the client, acquisces in unexpected behavior from his point of view; thus the more stringent second approach is generally recommended.
+
+Failure on the side of the inquired agent to provide an input at all is always to be regarded as an invalid action, and thus must be acknowledge by way of reiteration.
+
+If, on the other hand, more than one ASCII character has been provided, or any sequence of characters, the first being part of the ASCII repertoire, has been supplied, it is counseled, though not mandated, to tacitly extract and process the first, valid item and discard the rest.
+
+Recapitulating the statements issued before, the following three cases can discriminated:
+<table>
+  <thead>
+    <tr>
+      <th>Situation</th>
+      <th>System reaction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The user inputs a valid ASCII character.</td>
+      <td>The input character's ASCII code is returned as a byte value in the range [0,255].</td>
+    </tr>
+    <tr>
+      <td>The user inputs more than one ASCII character.</td>
+      <td>The first input character's ASCII code is returned as a byte value in the range [0,255]. The rest is silently discarded.</td>
+    </tr>
+    <tr>
+      <td>The user inputs a non-ASCII character, for instance, a Unicode entity.</td>
+      <td>Either the input is tacitly constrained into the byte value range, or the user is asked for a second input.</td>
+    </tr>
+    <tr>
+      <td>The user does not input any character.</td>
+      <td>The user is asked for a second input.</td>
+    </tr>
+  </tbody>
+</table>
+
+<strong>Communication:</strong>
+
+Reception of the character data proceeds by consuming from the standard input, which commonly, but not mandatorily, is tantamount to the console. Albeit the Kolmogorov language lacks facilities for utilizing files as I/O conduits, from a standpoint of conformity a substitution of any divergent data source, for instance, a simple text file, for interactive induction constitutes no breech in the language standard. The following contemplations will yet disregard the variety emanant in resorting to alternative channels — last but not least as the possibilities germinate drastically. Programmers are implored to derive their own conclusions.
+
+The nature of the prompt is not subject to further regulations. Natheless, it is reded to present the respondent with a text in a manner guaranteed to apprehend his attention. It is further reasonable a choice to attend to rejected input by provision of information about the quality responsible for its denial. When settling for the modes of textual conversation, please bear in mind the three cases of correspondence as defined above — namely, valid ASCII data, non-ASCII data, and no data at all.
+
+The following, non-obliging, template may be utilized in lieu of, or as inspiration for, custom solutions:
+
+<ul>
+  <li>
+    <p>Querying a user for an input for the first time:</p>
+    <p><code>Please enter an ASCII character:␣</code></p>
+  </li>
+  
+  <li>
+    <p>Querying a user for an input after receiving a non-ASCII character:</p
+    <p><code>Your input is not valid. Please enter an ASCII character:␣</code></p>
+  </li>
+  
+  <li>
+    <p>Querying a user for an input after receiving no characters at all:</p
+    <p><code>No input has been committed. Please enter an ASCII character:␣</code></p>
+  </li>
+</ul>
+
+The program should abstain from confirming successful data receipt with a message, as in doing so the system merely threatens to distract the client and pollute his output channel.
+
+
 == Join ==
 
 Connects two already extant nodes, the origin being specified by the <code>fromNodeAddress</code> and the destination specified by the <code>toNodeAddress</code>, by a directed edge with the <code>edgeValue</code>.
@@ -146,6 +223,18 @@ Do not reuse the node object associated with the <code>nodeAddress</code> for re
     if testNode.value > 0 then
       { Execute loop body statements. }
     end if
+
+= Exceptions =
+
+Exceptional situations arise in circumstances where the completion of a command is perforce admitted as uncapable. The unredeemable nature designates such situations as sufficiently critical so as to assume the program's ultimate failure. The Kolmogorov language in its commensurately basic personality does not establish error handling facilities, compelling the programmer to ensure himself preliminary measures for their obviation.
+
+The following types of errors are conceivable as encounters during a program's life time:
+
+<code>Missing-Edge-Error</code> — Signals that a requested edge, specified by its value and expected to be leaving from the active node, could not be found. Any command dependent upon the retrieval of an edge or node by an edge's value admits susceptiblity to this abnormal condition.
+
+<code>Invalid-Node-Error</code> — Signals that a particular node is not fit for being subjected to a specific requested operation. Usually this ensues from an attempt to remove the active node.
+
+
 
 
 
