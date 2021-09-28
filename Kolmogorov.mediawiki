@@ -1,0 +1,151 @@
+<strong>Kolmogorov</strong> is a graph-based esoteric programming language developed by Johnny Thorbjorn Morrice and inspired by the Kolmogorov-Uspensky machine.
+
+= Concept =
+
+The Kolmogorov programming language is based upon the Kolmogorov-Uspensky machine, also referred to in a simpler form as Kolmogorov machine and abbreviated to KUM. The Kolmogorov-Uspensky machine adheres to the group of abstract machines, of which the Turing machine constitutes the most prominent specimen.
+
+== Kolmogorov-Uspensky as an Abstract Machine ==
+A Turing machine operates on a tape compact of linearly arranged cells and traversed by a cursor known as the <i>head</i>, which may move at each step either to the left, to right, or not at all.
+
+The Kolmogorov-Uspensky machine, on the other hand, barters the rather plain tape for a graph in conjunction with a cursor known as the <i>active node</i>, the currently selected vertex in respect to the same all available actions are defined.
+
+== Kolmogorov Graph Structure ==
+Several variations of the same idea exist to concretize the characteristics of this graph; for the sake of simplicity, we resort to the most simple alternative, one chosen to be in close concord with the traits of the Kolmogorov programming language. A universal among the various designs, a Kolmogorov graph consists of one or more vertices and zero or more edges, the mandatory minimum vertex tally accounting for the active node, that is, the vertex currently in the focus. As with any graph, a vertex can be connected to zero or more other nodes by edges, and both classes of entities may store a value; particular to Kolmogorov's type, these vertices indeed store the program's data, while the edges act as addresses, similar to indices from one endpoint to another.
+
+== Edges are Indices to Neighbor Nodes ==
+The Kolmogorov graph is a directed graph; each node thus discriminates betwixt incoming and outgoing edges, the former being those edges from other nodes into that node, the latter comprising edges leaving from the node towards a neighbor. Analogously, an edge distinguishes its two endpoints into the origin, whence it leaves, and the destination, into which it enters.
+
+As a vertex distinguishes incoming and outgoing edges, and navigation in a Kolmogorov graph always proceeds from an origin to a destination node, never otherthwart, the same edge value may be used by more than one edge and even at the same time for an edge's incoming and outgoing connection without ambiguity. An incoming edge value, if stored in the vertex at all, which is actually not required, is never queried; only outgoing edges are of significance.
+
+Given a node and an edge value, the opposite point along the edge can be located unambiguously, if an edge with the respective element is present. In corollary, a mapping exists associating each compound of a vertex and an edge to zero or one vertex. Note that edge values are unique per vertex but not across the whole graph. The reason for this resides in the fact that every operation is considered in the context of the active node. A tape in the Turing machine might be imagined as a vector, the integer subscripts of which, from zero to infinity, uniquely locate a certain cell. The KUM exclusively sees the active node, regarding it, in some way, as the current tape, the edge values being the integer subscripts. As every other node is simply not addressable, an index (or edge value) can only be interpreted as being an edge leaving from the active node.
+
+== Actions are Interpreted in Relation to the Active Node ==
+Any action applicable to the KUM is defined in terms of the active node and its vicinage. The quintuple of choices for proceeding accounts for the following:
+<ol>
+  <li>Insertion of a new node.</li>
+  <li>Insertion of a new edge from the active node to an extant one.</li>
+  <li>Removal of a node adjacent to the active node.</li>
+  <li>Removal of an edge incident to the active node.</li>
+  <li>Halting of the Kolmogorov-Upsensky machine.</li>
+</ol>
+
+If we command, for instance: “Delete the node at the edge storing the number 15”, we automatically wist that:
+<ol type="a">
+  <li>The specified edge must be connected to the active node.</li>
+  <li>The specified edge must be an outgoing edge of the active node.</li>
+  <li>There exists at most one outgoing edge from the active node maintaining the number 15.</li>
+</ol>
+We would, hence, never assume that the edge could be specified for a node other than the currently active one; likewise we would never be confounded whether an outgoing or incoming edge, if coincidentally sharing the value 15, would be targeted.
+
+= Architecture =
+
+The Kolmogorov programming language attends to a simulation of Kolmogorov-Uspensky machines by operating on a modifiable graph.
+
+Two types of data are distinguished: byte values and addresses. All data applied to the purpose of computations is stored in the nodes in the form of unsigned bytes in the range [0,255], interpreted, depending upon the particulars of a command, either in its raw form or as an ASCII character code.
+
+Addresses, on the other hand, actually establish an extension of the byte values, conforming to its characteristics, however including the asterisk symbol <code>*</code> as a special member. An address always determines the value of an outgoing edge from a specific node, being unique among the thus departing connections. The additional symbol <code>*</code> represents an implicit, omnipresent and inalienable connection of a node to itself, that is, a loop or self-loop.
+
+= Instructions =
+
+== Join ==
+
+Connects two already extant nodes, the origin being specified by the <code>fromNodeAddress</code> and the destination specified by the <code>toNodeAddress</code>, by a directed edge with the <code>edgeValue</code>.
+
+Syntax:
+<code>j<i>fromNodeAddress</i><i>toNodeAddress</i><i>edgeValue</i></code>
+
+Interface:
+<code>join (fromNodeAddress : address, toNodeAddress : address, edgeValue : byte)</code>
+
+Exceptional situations:
+<ul>
+  <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>fromNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
+  <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>toNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
+  <li>An error of the type <code>InvalidByteValueError</code> occurs if the <code>edgeValue</code> violates the valid range [0, 255] for byte values.</li>
+</ul>
+
+== Output ==
+
+The output statement <code>o</code> expects the address of a node, interprets the node value as an ASCII character code, and prints to the console the ASCII character corresponding to this code.
+
+Syntax:
+<code>o<i>nodeAddress</i></code>
+
+Interface:
+<code>output (nodeAddress : address) : void</code>
+
+Exceptional situations:
+<ul>
+  <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
+  <li>The behavior is undefined if the node reached from the active node following the <code>nodeAddress</code> contains a value outside of the valid byte range [0, 255]. It is the task of precedent operations to obviate the presence of such a corrupted node.</li>
+</ul>
+
+Dependencies:
+<ul>
+  <li>A node addressable by the <code>nodeAddress</code> in the vicinage of the active node must be present.</li>
+</ul>
+
+Side effects:
+<ul>
+  <li>This statement does not alter the graph.</li>
+  <li>A character will be printed to the console.</li>
+</ul>
+
+Examples:
+[...]
+
+Print the value of the active node:
+  o*
+
+Use the value of the active node as a node address, find the edge with
+this address, obtain its destination node, and print the value of this
+destination node.
+  op*
+
+Notes:
+<ul>
+  <li>Please do not forget that the output command interprets its argument as the address of a node, not as a literal ASCII character code.</li>
+</ul>
+
+== Node Loop ==
+
+Syntax:
+<code>[nodeAddress statement*]</code>
+
+Summary:
+Executes the statements as long as the node specified by the <code>nodeAddress</code> bears a value greater than zero (0).
+
+Description:
+The <i>NodeLoop</i> provides a facility for repeated execution of a body of statements, the continuation of which depends upon a specific node's value.
+[...]
+A <code>nodeAddress</code> must be provided, designating the edge value which, following from the active node, determines the test node for the current iteration. The edge amenable to this address is queried, at the node opposite to the active one along this edge observed. If the value stored in this test node is greater than zero (0), the statements in the loop body will be executed in the order of their occurrence; otherwise, the <i>NodeLoop</i> is immediately aborted, continuing with the next commands, if any. Note that upon each iteration, as the incipient action, the node address will be employed to find the test node. This means that the actual node under scrutinity might alter if the loop body introduces modifications conducting such a response; this includes, among others:
+<ul>
+  <li>The edge bearing the <code>nodeAddress</code> is removed and a new edge with the same address connecting to a different node is inserted.</li>
+  <li>The active node is modified using the <i>seek</i> (<code>s</code>) statement, which can associate the edge bearing the <code>nodeAddress</code> with a different node.</li>
+  <li>The <code>nodeAddress</code> might be invalidated an operation, including any of those state above, which designates the <i>NodeLoop</i> itself as faulty, ultimately conditioning an error.</li>
+</ul>
+
+Users' notes:
+Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>nodeAddress</code>. This paravaunt includes that the active node, at the end of the loop body and ere the next iteration check, at least contains an edge addressable with the <code>nodeAddress</code>.
+
+Implementers' note:
+Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code>, as the active node and its neighborhood are capability of modification incurred by the loop body statements.
+  
+  Input:
+    nodeAddress : byte
+  
+  Local:
+    graph          : Graph
+    edgeForAddress : Edge
+    testNode       : Node
+  
+  Compute:
+    let edgeForAddress ← graph.getEdgeForAddress       (nodeAddress)
+    let testNode       ← edgeForAddress.getDestination ()
+    
+    if testNode.value > 0 then
+      { Execute loop body statements. }
+    end if
+
+
+
