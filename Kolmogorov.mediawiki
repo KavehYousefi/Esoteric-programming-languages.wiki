@@ -180,38 +180,44 @@ Exceptional situations:
 <ul>
   <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>fromNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
   <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>toNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
-  <li>An error of the type <code>InvalidByteValueError</code> occurs if the <code>edgeValue</code> violates the valid range [0, 255] for byte values.</li>
+  <li>An error of the type <code>InvalidByteValueError</code> occurs if the <code>edgeValue</code> violates the valid range [0,255] for byte values.</li>
 </ul>
 
 == Output ==
 
-The output statement <code>o</code> expects the address of a node, interprets the node value as an ASCII character code, and prints to the console the ASCII character corresponding to this code.
+<strong>Syntax:</strong>
 
-Syntax:
 <code>o<i>nodeAddress</i></code>
 
-Interface:
+<strong>Summary:</strong>
+
+The output statement <code>o</code> expects the address of a node, interprets the node value as an ASCII character code, and prints to the console the ASCII character corresponding to this code.
+
+<strong>Interface:</strong>
+
 <code>output (nodeAddress : address) : void</code>
 
-Exceptional situations:
+<strong>Exceptional situations:</strong>
+
 <ul>
   <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
-  <li>The behavior is undefined if the node reached from the active node following the <code>nodeAddress</code> contains a value outside of the valid byte range [0, 255]. It is the task of precedent operations to obviate the presence of such a corrupted node.</li>
+  <li>The behavior is undefined if the node reached from the active node following the <code>nodeAddress</code> contains a value outside of the valid byte range [0,255]. It is the task of precedent operations to obviate the presence of such a corrupted node.</li>
 </ul>
 
-Dependencies:
+<strong>Dependencies:</strong>
+
 <ul>
   <li>A node addressable by the <code>nodeAddress</code> in the vicinage of the active node must be present.</li>
 </ul>
 
-Side effects:
+<strong>Side effects:</strong>
+
 <ul>
   <li>This statement does not alter the graph.</li>
   <li>A character will be printed to the console.</li>
 </ul>
 
-Examples:
-[...]
+<strong>Examples:</strong>
 
 Print the value of the active node:
   o*
@@ -221,20 +227,24 @@ this address, obtain its destination node, and print the value of this
 destination node.
   op*
 
-Notes:
+<strong>Notes:</strong>
+
 <ul>
   <li>Please do not forget that the output command interprets its argument as the address of a node, not as a literal ASCII character code.</li>
 </ul>
 
 == Node Loop ==
 
-Syntax:
+<strong>Syntax:</strong>
+
 <code>[nodeAddress statement*]</code>
 
-Summary:
+<strong>Summary:</strong>
+
 Executes the statements as long as the node specified by the <code>nodeAddress</code> bears a value greater than zero (0).
 
-Description:
+<strong>Description:</strong>
+
 The <i>NodeLoop</i> provides a facility for repeated execution of a body of statements, the continuation of which depends upon a specific node's value.
 [...]
 A <code>nodeAddress</code> must be provided, designating the edge value which, following from the active node, determines the test node for the current iteration. The edge amenable to this address is queried, at the node opposite to the active one along this edge observed. If the value stored in this test node is greater than zero (0), the statements in the loop body will be executed in the order of their occurrence; otherwise, the <i>NodeLoop</i> is immediately aborted, continuing with the next commands, if any. Note that upon each iteration, as the incipient action, the node address will be employed to find the test node. This means that the actual node under scrutinity might alter if the loop body introduces modifications conducting such a response; this includes, among others:
@@ -244,11 +254,13 @@ A <code>nodeAddress</code> must be provided, designating the edge value which, f
   <li>The <code>nodeAddress</code> might be invalidated an operation, including any of those state above, which designates the <i>NodeLoop</i> itself as faulty, ultimately conditioning an error.</li>
 </ul>
 
-Users' notes:
+<strong>Users' notes:</strong>
+
 Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>nodeAddress</code>. This paravaunt includes that the active node, at the end of the loop body and ere the next iteration check, at least contains an edge addressable with the <code>nodeAddress</code>.
 
-Implementers' note:
-Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code>, as the active node and its neighborhood are capability of modification incurred by the loop body statements.
+<strong>Implementers' notes:</strong>
+
+Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code>, as the active node and its neighborhood are capability of modifications incurred by the loop body statements.
   
   Input:
     nodeAddress : byte
@@ -272,11 +284,8 @@ Exceptional situations arise in circumstances where the completion of a command 
 
 The following types of errors are conceivable as encounters during a program's life time:
 
-<code>Missing-Edge-Error</code> — Signals that a requested edge, specified by its value and expected to be leaving from the active node, could not be found. Any command dependent upon the retrieval of an edge or node by an edge's value admits susceptiblity to this abnormal condition.
+<code>MissingEdgeError</code> — Signals that a requested edge, specified by its value and expected to be leaving from the active node, could not be found. Any command dependent upon the retrieval of an edge or node by an edge's value admits susceptiblity to this abnormal condition.
 
-<code>Invalid-Node-Error</code> — Signals that a particular node is not fit for being subjected to a specific requested operation. Usually this ensues from an attempt to remove the active node.
+<code>InvalidNodeError</code> — Signals that a particular node is not fit for being subjected to a specific requested operation. Usually this ensues from an attempt to remove the active node.
 
-
-
-
-
+<code>InvalidByteValueError</code> — Signals that a byte value or numeric address violates the valid range of [0,255]. This type of error is not actually utilized in a conforming implementation, as byte values are always coerced into the correct boundaries; however, if any implementation adjudges to impose an additional level of stringency, abnormal cases might be subsumed by such a condition.
