@@ -82,7 +82,7 @@ The below Common Lisp code offers an exemplary implementation of the algorithm:
 
 = Variability =
 
-The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accomodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
+The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accommodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
 
 Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. A ramification of the simplified number set, the only operation affected by this modification, <i>sqrt</i>, must be redefined in its specification. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
 
