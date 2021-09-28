@@ -45,6 +45,50 @@ Two types of data are distinguished: byte values and addresses. All data applied
 
 Addresses, on the other hand, actually establish an extension of the byte values, conforming to its characteristics, however including the asterisk symbol <code>*</code> as a special member. An address always determines the value of an outgoing edge from a specific node, being unique among the thus departing connections. The additional symbol <code>*</code> represents an implicit, omnipresent and inalienable connection of a node to itself, that is, a loop or self-loop.
 
+= Syntax =
+
+The following description of the grammar in the Extended Backus-Naur Form (EBNF) limns the Kolmogorov language:
+
+  
+  program              := { comment | statement | expression | whitespaces } ;
+  statement            := addStatement
+                       |  assignStatement
+                       |  joinStatement
+                       |  minusStatement
+                       |  outputStatement
+                       |  removeEdgeStatement
+                       |  removeNodeStatement
+                       |  seekStatement ;
+  addStatement         := "+" , address, byteValue ;
+  minusStatement       := "-" , address, byteValue ;
+  assignStatement      := "a" , expression , expression ;
+  joinStatement        := "j" , address , address ;
+  outputStatement      := "o" , address ;
+  removeEdgeStatement  := "r" , byteValue ;
+  removeNodeStatement  := "R" , byteValue ;
+  seekStatement        := "s" , address ;
+  
+  expression           := byteExpression
+                        | peekExpression
+                        | inputExpression
+                        | activeNodeExpression ;
+  peekExpression       := "p" , { expression } ;
+  inputExpression      := "i" ;
+  addressExpression    := activeNodeExpression | byteExpression ;
+  byteExpression       := "\" , byteValue ;
+  activeNodeExpression := "*" ;
+  
+  address              := activeNodeExpression | byteValue ;
+  byteValue            := digit , [ digit , [ digit ] ] ;
+  digit                := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+  
+  comment              := '"' , { commentCharacter } , '"' ;
+  commentCharacter     := nonQuoteCharacter | quotedCharacter ;
+  quotedCharacter      := "\" , asciiCharacter ;
+  nonQuoteCharacter    := asciiCharacter - '"' ;
+  whitespaces          := { whitespace } ;
+  whitespace           := "\lf" | "\n| | "\r" | "\t" ;
+
 = Instructions =
 
 == Input ==
