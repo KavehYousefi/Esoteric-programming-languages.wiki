@@ -1,5 +1,5 @@
 
-The esoteric programming language RCEM, an abbreviation for ''Random Code Executation Machine'', and developed by the user “Feuermonster”, is founded upon a tape of ternary cells, unrestricted in their tally, and an auxiliary storage named ''I-Cell'' capable of maintaining a decimal integer.
+The esoteric programming language RCEM, an abbreviation for ''Random Code Executation Machine'', and developed by the [https://esolangs.org/wiki/Main_Page Esolang] user “Feuermonster”, is founded upon a tape of ternary cells, unrestricted in their tally, and an auxiliary storage named ''I-Cell'' capable of maintaining a decimal integer.
 
 = Architecture =
 
@@ -36,7 +36,7 @@ The I-Cell, defaulting like a tape cell to an initial zero value, realizes a spe
 
 The I-Cell may be utilized on those occasions where a binary representation lacks sufficiency, for example the printing of an ASCII character to the screen. In a case like this, the up to eight bits composing the character code and maintained on the tape must be transferred into the I-Cell as a decimal number, and this number, being the ASCII code, will be printed. Likewise, many arithmetic operations are facilitated by using this special cell as a temporary and/or final register.
 
-== Instructions ==
+= Instructions =
 
 Instructions in RCEM consist of digits, letters, and special characters; the set is fixed, custom operations cannot be defined. It resides as a peculiarity in the syntax that operations expecting a single argument are not especially separated by this succeeding piece of information, whereas those of dyadic nature prefix their argument section with two colons (<code>::</code>).
 
