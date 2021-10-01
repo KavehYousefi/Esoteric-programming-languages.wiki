@@ -182,7 +182,7 @@ The following description of the grammar in the Extended Backus-Naur Form (EBNF)
 
 == Expressions ==
 
-Instructions capable of returning values are defined in the terms of <i>expressions</i>. Their respondency with a result value when confronted with query permits arbitrary chaining, as opposed to <i>statements</i>, a distinguished ilk of instructions enumerated alow.
+Instructions capable of returning values are defined in the terms of <i>expressions</i>. Their respondency with a result value when confronted with a query permits arbitrary chaining, as opposed to <i>statements</i>, a distinguished ilk of instructions enumerated alow.
 
 === ActiveNode ===
 
@@ -196,7 +196,7 @@ Returns the active node as an address.
 
 <strong>Interface:</strong>
 
-<code>activeNode () : address</code>
+<code>ACTIVE_NODE : address</code>
 
 <strong>Exceptional situations:</strong>
 
@@ -233,7 +233,7 @@ Returns the active node as an address.
 
 <strong>Syntax:</strong>
 
-<code>\<i>value</i></code>
+<code>\</code><i><code>value</code></i>
 
 <strong>Summary:</strong>
 
@@ -241,7 +241,7 @@ Returns the byte with the <code>value</code>, which must be a non-negative integ
 
 <strong>Interface:</strong>
 
-<code></code>
+<i><code>value</code></i>
 
 <strong>Exceptional situations:</strong>
 
@@ -294,7 +294,7 @@ Returns the byte with the <code>value</code>, which must be a non-negative integ
 
 Queries the user for an ASCII character, translates it into its numeric character code, and returns the resulting byte value.
 
-<strong>Input handling:</strong>
+<u>Input handling:</u>
 
 With respect to the high likelihood of liability to erroneous inputs, this expression is specified not to fail upon any number of invalid attempts, and rather infinitely to request for an appropriate response.
 
@@ -339,7 +339,7 @@ Recapitulating the statements issued before, the following three cases can discr
   </tbody>
 </table>
 
-<strong>Communication:</strong>
+<u>Communication:</u>
 
 Reception of the character data proceeds by consuming from the standard input, which commonly, but not mandatorily, is tantamount to the console. Albeit the Kolmogorov language lacks facilities for utilizing files as I/O conduits, from a standpoint of conformity a substitution of any divergent data source, for instance, a simple text file, for interactive induction constitutes no breech in the language standard. The following contemplations will yet disregard the variety emanant in resorting to alternative channels — last but not least as the possibilities germinate drastically. Programmers are implored to derive their own conclusions.
 
@@ -352,12 +352,10 @@ The following, non-obliging, template may be utilized in lieu of, or as inspirat
     <p>Querying a user for an input for the first time:</p>
     <p><code>Please enter an ASCII character:␣</code></p>
   </li>
-  
   <li>
     <p>Querying a user for an input after receiving a non-ASCII character:</p>
     <p><code>Your input is not valid. Please enter an ASCII character:␣</code></p>
   </li>
-  
   <li>
     <p>Querying a user for an input after receiving no characters at all:</p>
     <p><code>No input has been committed. Please enter an ASCII character:␣</code></p>
@@ -370,6 +368,13 @@ The program should abstain from confirming successful data receipt with a messag
 
 <ul>
   <li>An error of the type <code>InputError</code> occurs if the input channel employed for the obtention of an ASCII character exhibits any kind of abnormality which prevents its respondency to the request.</li>
+</ul>
+
+<strong>Side effects:</strong>
+
+<ul>
+  <li>The input channel will be consumed.</li>
+  <li>Optionally, if a prompt message is involved, the output channel will be written to.</li>
 </ul>
 
 <strong>Examples:</strong>
