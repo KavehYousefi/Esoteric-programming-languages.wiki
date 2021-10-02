@@ -180,9 +180,44 @@ The following description of the grammar in the Extended Backus-Naur Form (EBNF)
 
 = Instructions =
 
+The Kolmogorov language is divided into three coarse types of instructions, the detailed elucidations will be the subjects of the coming sections:
+
+<ul>
+  <li>Expressions, which return a value.</li>
+  <li>Statements, which operate without a returned datum.</li>
+  <li>Iterations, which repeatedly execute further instructions.</li>
+</ul>
+
+In a logical categorization, four species of instructions can be discerned: topological, navigational, indagative, and modifying instructions.
+
+<i>Topological instructions</i> modify the graph — more exactly, they influence the vicinage of the active node. Intrusions of this category reflect the four basic operations permissive in one step on a KUM:
+<ul>
+  <li>Insertion of a node (<i>assign</i> command <code>a</code>, which includes simultaneously the insertion of edge).</li>
+  <li>Insertion of an edge (<i>join</i> command <code>j</code>).</li>
+  <li>Removal of a node (<i>removeNode</i> command <code>R</code>).</li>
+  <li>Removal of an edge (<i>removeEdge</i> command <code>r</code>).</li>
+</ul>
+Note that, concomitant to explicit requests of the aforementioned ilk, the deletion of an edge is tacitly involved in the following case: A node shall be connected to another node, contingently itself, while the implicated edge value is already extant as an outgoing connection from the former. In this situation, the present edge must be removed from both origin and destination.
+
+<i>Navigational instructions</i> exert influence upon the location of the pointer in the graph, meaning that they change the active node, by this relocating the selected vertex. In the current iteration of the Kolmogorov programming language, only the <i>seek</i> command (<code>s</code>) is a holder of such potential.
+
+<i>Indagative instructions</i> inspect the state of the graph without provoking a modification thereof. However, while the central data structure is remains untouched, other constituents of the system may be subject to being effected. The following public operations are subsumed into this category:
+<ul>
+  <li>The <i>peek</i> command (<code>p</code>): Does not bear any side effects, except for the temporary storage of a variable containing the queried node value.</li>
+  <li>The <i>output</i> command (<code>o</code>): Prints to the output channel, which usually resolves to the standard output, frequently the console.</li>
+  <li>The <i>node loop</i> command (<code>[</code>) Does not bear any side effects.</li>
+  <li>The <i>edge loop</i> command (<code>{</code>) Does not bear any side effects.</li>
+</ul>
+
+<i>Modifying instructions</i> affect the graph without incurrence upon its topology. The most recent edition of the Kolmogorov language does exploit this behavior only in regard to nodes, enumerating the following:
+<ul>
+  <li>The <i>add</i> command (<code>+</code>).</li>
+  <li>The <i>minus</i> command (<code>-</code>).</li>
+</ul>
+
 == Expressions ==
 
-Instructions capable of returning values are defined in the terms of <i>expressions</i>. Their respondency with a result value when confronted with a query permits arbitrary chaining, as opposed to <i>statements</i>, a distinguished ilk of instructions enumerated alow.
+Instructions capable of returning values are defined in the terms of <i>expressions</i>. Their respondency with a result value when confronted with a query permits arbitrary chaining, as opposed to <i>statements</i>, a distinguished ilk of instructions enumerated alow. Expressions are basically side-effect free, albeit the underlying infrastructure, in the form of the supporting system, in a few cases incurs adscititious results.
 
 === ActiveNode ===
 
@@ -246,13 +281,13 @@ Returns the byte with the <code>value</code>, which must be a non-negative integ
 <strong>Exceptional situations:</strong>
 
 <ul>
-  <li>None.</li>
+  <li>An error of the type <code>InvalidByteValue</code> occurs if the <code>value</code> is not an integer number in the range [0,255].</li>
 </ul>
 
 <strong>Side effects:</strong>
 
 <ul>
-  <li>An error of the type <code>InvalidByteValue</code> occurs if the <code>value</code> is not an integer number in the range [0,255].</li>
+  <li>None.</li>
 </ul>
 
 <strong>Examples:</strong>
@@ -916,6 +951,10 @@ In addition to expressions and statements the Kolmogorov language offers two ite
 
 <code>[nodeAddress statement...]</code>
 
+<strong>Interface:</strong>
+
+<code>graph.nodeLoop (testNodeAddress : address, body : (function () : void))</code>
+
 <strong>Summary:</strong>
 
 Executes the series of zero or more <code>statements</code> as long as the node specified by the <code>nodeAddress</code> bears a value greater than zero (0). The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the node loop section.
@@ -1014,6 +1053,10 @@ Do not reuse the node object associated with the <code>nodeAddress</code> for re
 
 <code>{edgeAddress statement...}</code>
 
+<strong>Interface:</strong>
+
+<code>graph.edgeLoop (testEdgeValue : byte, body : (function () : void))</code>
+
 <strong>Summary:</strong>
 
 Executes the series of zero or more <code>statements</code> as long as an outgoing edge storing the <code>edgeValue</code> exists for the active node. The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the edge loop section.
@@ -1110,9 +1153,9 @@ Exceptional situations arise in circumstances where the completion of a command 
 
 The following types of errors are conceivable as encounters during a program's life time; additional signals and interrupts may be superimposed by concrete implementations, however, being not intrinsical to the language itself:
 
-<code>InvalidByteValueError</code> — Signals that a byte value or numeric address violates the valid range of [0,255]. This type of error is utilized primarily for literal byte expressions, as byte values manipulated as a part of operations on nodes and edges are always coerced into the correct boundaries. However, if any implementation adjudges to impose an additional level of stringency in the latter circumstances, abnormal cases might be subsumed by such a condition.
-
 <code>InputError</code> — Signals that the source for the reception of input data — usually a user-supplied ASCII character — fails to respond to a request. Frequent causes for such symptoms constitute I/O problems on the system.
+
+<code>InvalidByteValueError</code> — Signals that a byte value or numeric address violates the valid range of [0,255]. This type of error is utilized primarily for literal byte expressions, as byte values manipulated as a part of operations on nodes and edges are always coerced into the correct boundaries. However, if any implementation adjudges to impose an additional level of stringency in the latter circumstances, abnormal cases might be subsumed by such a condition.
 
 <code>InvalidNodeAddressError</code> — Signals that a particular node is not fit for being subjected to a specific requested operation. Usually this ensues from an attempt to remove the active node.
 
