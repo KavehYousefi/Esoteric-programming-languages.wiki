@@ -190,9 +190,9 @@ The Kolmogorov language is divided into three coarse types of instructions, the 
 
 In a logical categorization, four species of instructions can be discerned: topological, navigational, indagative, and modifying instructions.
 
-<i>Topological instructions</i> modify the graph — more exactly, they influence the vicinage of the active node. Intrusions of this category reflect the four basic operations permissive in one step on a KUM:
+<i>Topological instructions</i> modify the graph — more exactly, they influence the vicinage of the active node. Intrusions of this category reflect four of the five basic operations permissive in one step on a KUM:
 <ul>
-  <li>Insertion of a node (<i>assign</i> command <code>a</code>, which includes simultaneously the insertion of edge).</li>
+  <li>Insertion of a node (<i>assign</i> command <code>a</code>, which includes simultaneously the insertion of an edge).</li>
   <li>Insertion of an edge (<i>join</i> command <code>j</code>).</li>
   <li>Removal of a node (<i>removeNode</i> command <code>R</code>).</li>
   <li>Removal of an edge (<i>removeEdge</i> command <code>r</code>).</li>
@@ -201,7 +201,7 @@ Note that, concomitant to explicit requests of the aforementioned ilk, the delet
 
 <i>Navigational instructions</i> exert influence upon the location of the pointer in the graph, meaning that they change the active node, by this relocating the selected vertex. In the current iteration of the Kolmogorov programming language, only the <i>seek</i> command (<code>s</code>) is a holder of such potential.
 
-<i>Indagative instructions</i> inspect the state of the graph without provoking a modification thereof. However, while the central data structure is remains untouched, other constituents of the system may be subject to being effected. The following public operations are subsumed into this category:
+<i>Indagative instructions</i> inspect the state of the graph without provoking a modification thereof. However, while the central data structure remains untouched, other constituents of the system may be subject to additional effects. The following public operations are subsumed into this category:
 <ul>
   <li>The <i>peek</i> command (<code>p</code>): Does not bear any side effects, except for the temporary storage of a variable containing the queried node value.</li>
   <li>The <i>output</i> command (<code>o</code>): Prints to the output channel, which usually resolves to the standard output, frequently the console.</li>
@@ -967,7 +967,7 @@ A <code>nodeAddress</code> must be provided, designating the edge value which, f
 <ul>
   <li>The edge bearing the <code>nodeAddress</code> is removed and a new edge with the same address connecting to a different node is inserted.</li>
   <li>The active node is modified using the <i>seek</i> (<code>s</code>) statement, which can associate the edge bearing the <code>nodeAddress</code> with a different node.</li>
-  <li>The <code>nodeAddress</code> might be invalidated an operation, including any of those state above, which designates the <i>NodeLoop</i> itself as faulty, ultimately conditioning an error.</li>
+  <li>The <code>nodeAddress</code> might be invalidated by an operation, including any of those state above, which designates the <i>NodeLoop</i> itself as faulty, ultimately conditioning an error.</li>
 </ul>
 
 <strong>Exceptional situations:</strong>
@@ -1211,6 +1211,8 @@ Despite being of a throughout composition, the original specification of the Kol
 [blass2004algorithms] Andreas Blass, Yuri Gurevich, <i>Algorithms: A Quest for Absolute Definitions</i> (2004)
 
 [dershowitz2012formalizationshort] Nachum Dershowitz, Evgenia Falkovich, <i>A Formalization and Proof of the Extended Church-Turing Thesis</i> (2012)
+
+[esolang2019kolmogorovmachine] Various, <i>Kolmogorov machine - Esolang</i>, [https://esolangs.org/wiki/Kolmogorov_machine Kolmogorov machine], accessed 2021-01-03
 
 [esolang2021kolmogorov] Johnny Thorbjorn Morrice, <i>Kolmogorov - Esolang</i>, [https://esolangs.org/wiki/Kolmogorov], accessed 2021
 
