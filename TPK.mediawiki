@@ -92,6 +92,77 @@ An utter lack of input and output facilities may be countered by obtaining the i
 
 Finally, the overflow behavior, if not accomplishable by a system under the conditions limned in the pseudocode, for instance by reporting an exceptional situation or returning a special entity such as <i>infinity</i> (&infin;) or <i>not a number</i> (NaN), can be simulated by choice of a certain threshold whose transgression will be regarded tantamount to an unsound occasion. Knuth and Pardo established the constant integer value 400 as the supremum for a function result of <i>f(x)</i>, above which an overflow shall be imputed.
 
+A pseudocode expression is the following:
+
+<source>
+{ The function to apply on each element of sequence "a". }
+function f(t)
+  INPUT:
+    t ∈ integer
+  OUTPUT:
+    y ∈ integer
+  let y ← isqrt(abs(t)) + 5 · t³
+  return y
+end function
+
+{ Note that "TPK_integer" is marked as a function because the data }
+{ vector containing the input data and function results will be    }
+{ returned rather than printed.                                    }
+function TPK_integer ()
+  INPUT:
+    None.
+  OUTPUT:
+    None.
+  let a ← (a[1], a[2], …, a[22]), with a[i] ∈ integer
+  
+  for i ← 1 up to 21 by 2
+    a[i] ← retrieve or generate some number x, with x ∈ integer
+  end for
+  
+  for i ← 21 down to 1 by 2
+    let y ← call f(a[i]), with y ∈ integer
+    if y overflows then
+      a[i+1] ← 999
+    else
+      a[i+1] ← y
+    end if
+  end for
+  
+  return a
+end function
+</source>
+
+This implementation in Common Lisp relies on the aforementioned principles, administering to the input data creation a randomization algorithm.
+
+<source lang="lisp">
+(declaim (ftype (function (real) real) f))
+(declaim (ftype (function ()     *)    TPK))
+
+(defun f (tee)
+  "Computes a series of rather expensive arithmetic operations in the
+   space of integer numbers involving the parameter TEE and yielding
+   a large result, which is returned."
+  (declare (type integer tee))
+  (the integer (+ (isqrt (abs tee)) (* 5 (expt tee 3)))))
+
+(defun TPK ()
+  "Implements the TPK algorithm using integer arithmetic and
+   substituting outputs by storage in the data vector."
+  (let ((a (make-array 22 :element-type 'integer :initial-element 0)))
+    (declare (type (vector integer 22) a))
+    
+    (loop for i of-type (integer 0 23) from 0 upto 21 by 2 do
+      (setf (svref a i) (random 10)))
+    
+    (loop for i of-type (integer -2 21) from 20 downto 0 by 2 do
+      (let ((y (f (svref a i))))
+        (declare (type integer y))
+        (if (> y 400)
+          (setf (svref a (+ i 1)) 999)
+          (setf (svref a (+ i 1)) y))))
+    (the (vector integer 22) a)))
+</source>
+
 = Capabilities =
 
 The TPK program inquires into several features of programming languages, either proving their existence or divulging their absence, demarcating in the former case the extent or limitations.
