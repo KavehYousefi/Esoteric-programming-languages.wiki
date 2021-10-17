@@ -213,6 +213,17 @@ The TPK program inquires into several features of programming languages, either 
     </ul>
   </li>
   <li>
+    <strong>Conditional expressions:</strong>
+    <ul>
+      <li>
+        Purpose: Apply the faculty of conditional expressions.
+      </li>
+      <li>
+        Description: A bipartite conditional expression imposes a prequisite to the error handling in the context of overflow detection. Beside this explicit application, at least two further employments for case distinguishments can be traced: The first, usually perfectly invisible, obtention of the absolute value in the <code>abs</code> function can be assumed an intrinsical part of the language library itself. If already exceeding the boundaries of supplied avails, the initial encounter is testified in this function's custom implementation. Betwixt these two contrasting use cases, imposed as an optional or adscititious concomitant, the validation of the user input while populating the vector <code>a</code> can be inserted in the form of a data type check, a proviso concerning the reliable inducement of either a real or integer items.
+      </li>
+    </ul>
+  </li>
+  <li>
     <strong>Iteration:</strong>
     <ul>
       <li>
