@@ -92,20 +92,21 @@ The grammar of TEPCS can be expressed in the following Extended Backus-Naur Form
   printCommand        := "~^" , { expression } , "!" ;
   varDeclareCommand   := "~~^" , stringExpression , "^" , expression , "!" ;
   programStartCommand := "~~~!" ;
-  arithmeticCommand   := "~~~~^" , integerExpression , "^" , string , "^" , operator , "!" ;
+  arithmeticCommand   := "~~~~^" , numericExpression , "^" , string , "^" , operator , "!" ;
   loopCommand         := loopStartCommand , { command } , loopEndCommand ;
-  loopStartCommand    := "~~~~~^s^" , integerExpression , "!" ;
+  loopStartCommand    := "~~~~~^s^" , numericExpression , "!" ;
   loopEndCommand      := "~~~~~^e^" , expression , "!" ;
   comment             := ";^!" , { character } , "\n" ;
   
-  expression          := integer | string | identifiedVariable ;
+  expression          := number  | string | identifiedVariable ;
   stringExpression    := string  | identifier ;
-  integerExpression   := integer | identifier ;
+  numericExpression   := number  | identifier ;
   
   operator            := "+" | "-" | "*" | "/" ;
   identifiedVariable  := ";" , identifier , ";" ;
   string              := character , { character } ;
-  integer             := digit , { digit } ;
+  number              := [ "+" | "-" ] , digit , { digit } 
+                      |  [ "+" | "-" ] , digit , "." , { digit } ;
   identifier          := character | character , { character } ;
   
   character           := "A" | ... | "Z" | "a" | ... | "z" | "0" | ... | "9" | ... ;
@@ -208,6 +209,34 @@ In the following tabular exposition descriptions are provided in order to limn t
   </tbody>
 <table>
 
+<h2>Output</h2>
+<p>
+  <strong>Signature:</strong>
+  <code>~^<i>arguments</i>!</code>
+</p>
+<p>
+  <strong>Interface:</strong>
+  <code>output (arguments : any[0..*]) : void</code>
+</p>
+<p>
+  <strong>Description:</strong>
+  The <code>~!</code> command accepts zero or more inputs and prints them to the standard output in the order of their encounter. Variables must be demarced using semicolons and are substituted by their value. A terminating linebreak is appended to the output, even if no arguments have been presented.
+</p>
+
+<h2>Variable Declaration</h2>
+<p>
+  <strong>Signature:</strong>
+  <code>~~^<i>varName</i>^<i>varValue</i>!</code>
+</p>
+<p>
+  <strong>Interface:</strong>
+  <code>declareVariable (varName : string, varValue : any) : void</code>
+</p>
+<p>
+  <strong>Description:</strong>
+  Variables are declared using <code>~~!</code>, associating with the chosen identifier, either a string or a demarcated variable whose value must be a valid identifier string itself, a scalar object of the numeric or string type. If a variable shall assume another variable's content, the data source must be enclosed in semicolons. Any variable must be declared before it can be queried or modified. Already extant variables may be overwritten by a declaration, discrepancies in the types are ignored.
+</p>
+
 <h2>Start program</h2>
 <p>
   <strong>Signature:</strong>
@@ -222,42 +251,36 @@ In the following tabular exposition descriptions are provided in order to limn t
   The <code>~~~!</code> instruction, a mandatory statement, instigates the commencement of a TEPCS program. This instruction must be present as the first in the source code, preceded only, if at all, by comments. Its duplicate occurrence is as little tolerated as its absence, with both violations causing a <code>DuplicateProgramStartError</code> error.
 </p>
 
-<h2>Output</h2>
-<p>
-  <strong>Signature:</strong>
-  <code>~^<i>arguments</i>!</code>
-</p>
-<p>
-  <strong>Interface:</strong>
-  <code>output (arguments : any[0..*]) : void</code>
-</p>
-<p>
-  The <code>~!</code> command accepts zero or more inputs and prints them to the standard output in the order of their encounter. Variables must be demarced using semicolons and are substituted by their value. A terminating linebreak is appended to the output, even if no arguments have been presented.
-</p>
-
-<h2>Variable Declaration</h2>
-<p>
-  <strong>Signature:</strong>
-  <code>~~^<i>varName</i>^<i>varValue</i>!</code>
-</p>
-<p>
-  <strong>Interface:</strong>
-  <code>declareVariable (varName : string, varValue : any) : void</code>
-</p>
-<p>
-  Variables are declared using <code>~~!</code>, associating with the chosen identifier, either a string or a demarcated variable whose value must be a valid identifier string itself, a scalar object of the numeric or string type. If a variable shall assume another variable's content, the data source must be enclosed in semicolons. Any variable must be declared before it can be queried or modified. Already extant variables may be overwritten by a declaration, discrepancies in the types are ignored.
-</p>
-
 <h2>Binary Operations</h2>
 <p>
   <strong>Signature:</strong>
   <code>~~~~^<i>left</i>^<i>right</i>^<i>operator</i>!</code>
 </p>
 <p>
+  <strong>Arguments:</strong>
+  <table>
+    <tbody>
+      <tr>
+        <td><code>left</code></td>
+        <td>The left operand of the binary operation. It must be a number or a variable resolving to a numeric value, in the latter case requiring no special marking of the identifier.</td>
+      <tr>
+      </tr>
+        <td><code>right</code></td>
+        <td>The right operand of the binary operation. It must be a number or a variable resolving to a numeric value, in the latter case requiring no special marking of the identifier.</td>
+      </tr>
+      <tr>
+        <td><code>operator</code></td>
+        <td>The binary operator. It must be a string or a variable resolving to a string, in the latter case requiring a special marking of the identifier. The string value must be any of these: <code>+</code>, <code>-</code>, <code>*</code>, or <code>/</code>; otherwise an <code>ArithmeticError</code> is signaled.</td>
+      </tr>
+    </tbody>
+  </table>
+</p>
+<p>
   <strong>Interface:</strong>
   <code>binaryOperation (left : number, right : number, operator : string) : void</code>
 </p>
 <p>
+  <strong>Description:</strong>
   Number literals and variables are subjected to arithmetic operations using the <code>~~~~!</code> command. Being exclusively binary operations, both the left and right operand must resolve to a numeric object, requiring in the case of a variable on either side no special marking with semicolons. If the left operand constitutes a variable, its value is destructively modified, otherwise, at the current rendition of the language, no effect takes place, as literals possess the characteristic of constancy; future versions might, however, introduce true expressions which are amenable to returning a value.
 </p>
 <p>
@@ -306,6 +329,7 @@ In the following tabular exposition descriptions are provided in order to limn t
   <code>loop (control : string, repetitions : unsigned integer, body : command[0..*]) : void</code>
 </p>
 <p>
+  <strong>Description:</strong>
   An iteration construct is stated using the <code>~~~~~!</code> command, receiving from its two arguments intelligence about start or stop and number of repetitions. The first input, a string or a variable resolving to a string, and in the latter case mandatorily ensconced with semicolons, specifies whether a loop body shall commence or terminate. If producing the string <code>s</code> a loop head is assumed, if yielding <code>e</code> the current loop is marked as closed; any other value is proscribed and will cause an <code>InvalidInputError</code>.
 </p>
 <p>
