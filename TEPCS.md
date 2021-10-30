@@ -1,4 +1,3 @@
-
 <strong>TEPCS</strong> constitutes an esoteric programming language created by the Esolang user <a href="https://esolangs.org/wiki/User:Cortex">Cortex</a>, utilizing a very peculiar set of characters — those responsible for its moniker: tilde, exclamation point, caret, and semicolon — in order to specify commands.
 
 
@@ -229,6 +228,21 @@ In the following tabular exposition descriptions are provided in order to limn t
   <code>~~^<i>varName</i>^<i>varValue</i>!</code>
 </p>
 <p>
+  <strong>Arguments:</strong>
+  <table>
+    <tbody>
+      <tr>
+        <td><code>varName</code></td>
+        <td>The name of the variable to declare or assign. It must be a string or a demarcated variable resolving to a string. If already extant, the variable value will be overwritten, otherwise a new variable with the specified <code><i>varValue</i></code> will be created and initialized.</td>
+      </tr>
+      <tr>
+        <td><code>varValue</code></td>
+        <td>The value or new value to assign to the variable. It may be a string, a number, or a demarcated variable which resolves to either a string or a number. If the variable with the <code><i>varName</i></code> exists, its value will be overwritten. Discrepancies in the present and the intended type are neglected.</td>
+      </tr>
+    </tbody>
+  </table>
+</p>
+<p>
   <strong>Interface:</strong>
   <code>declareVariable (varName : string, varValue : any) : void</code>
 </p>
@@ -323,6 +337,27 @@ In the following tabular exposition descriptions are provided in order to limn t
 <p>
   <strong>Signature:</strong>
   <code>~~~~~^<i>control</i>^<i>repetitions</i>!</code>
+</p>
+<p>
+  <strong>Arguments:</strong>
+  <table>
+    <tbody>
+      <tr>
+        <td><code>control</code></td>
+        <td>
+          Determines whether this command signifies the start or end of a loop. It must be a string or a variable resolving to such, which must be demarcated. The produced string value must be either of:
+          <ul>
+            <li><code>s</code> — A loop commencement is stated.</li>
+            <li><code>e</code> — A loop termination is stated.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><code>repetitions</code></td>
+        <td>The number of repetitions. It must be a non-negative integer number or a variable resolving to such, which does not need to be demarcated.</td>
+      </tr>
+    </tbody>
+  </table>
 </p>
 <p>
   <strong>Interface:</strong>
