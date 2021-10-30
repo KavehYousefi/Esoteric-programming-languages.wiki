@@ -159,49 +159,49 @@
 <p>
   The following description of the grammar in the Extended Backus-Naur Form (EBNF) limns the Kolmogorov language:
   <pre>
-program              := { comment | statement | expression | whitespaces } ;
-
-statement            := addStatement
-                      | assignStatement
-                      | joinStatement
-                      | minusStatement
-                      | outputStatement
-                      | removeEdgeStatement
-                      | removeNodeStatement
-                      | seekStatement ;
-addStatement         := "+" , addressExpression , byteExpression ;
-minusStatement       := "-" , addressExpression , byteExpression ;
-assignStatement      := "a" , byteExpression , byteExpression ;
-joinStatement        := "j" , addressExpression , addressExpression, byteExpression ;
-outputStatement      := "o" , addressExpression ;
-removeEdgeStatement  := "r" , byteExpression ;
-removeNodeStatement  := "R" , byteExpression ;
-seekStatement        := "s" , addressExpression ;
-
-expression           := address
-                      | byteValue
-                      | inputExpression
-                      | peekExpression ;
-addressExpression    := address
-                      | byteValue
-                      | inputExpression
-                      | peekExpression ;
-byteExpression       := byteValue
-                      | inputExpression
-                      | peekExpression ;
-peekExpression       := "p" , expression ;
-inputExpression      := "i" ;
-
-address              := "*" | byteValue ;
-byteValue            := "\" , digit , [ digit , [ digit ] ] ;
-digit                := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
-
-comment              := '"' , { commentCharacter } , '"' ;
-commentCharacter     := nonQuoteCharacter | quotedCharacter ;
-quotedCharacter      := "\" , asciiCharacter ;
-nonQuoteCharacter    := asciiCharacter - '"' ;
-whitespaces          := { whitespace } ;
-whitespace           := "\lf" | "\n" | "\r" | "\t" ;
+&nbsp;program              := { comment | statement | expression | whitespaces } ;
+&nbsp;
+&nbsp;statement            := addStatement
+&nbsp;                      | assignStatement
+&nbsp;                      | joinStatement
+&nbsp;                      | minusStatement
+&nbsp;                      | outputStatement
+&nbsp;                      | removeEdgeStatement
+&nbsp;                      | removeNodeStatement
+&nbsp;                      | seekStatement ;
+&nbsp;addStatement         := "+" , addressExpression , byteExpression ;
+&nbsp;minusStatement       := "-" , addressExpression , byteExpression ;
+&nbsp;assignStatement      := "a" , byteExpression , byteExpression ;
+&nbsp;joinStatement        := "j" , addressExpression , addressExpression, byteExpression ;
+&nbsp;outputStatement      := "o" , addressExpression ;
+&nbsp;removeEdgeStatement  := "r" , byteExpression ;
+&nbsp;removeNodeStatement  := "R" , byteExpression ;
+&nbsp;seekStatement        := "s" , addressExpression ;
+&nbsp;
+&nbsp;expression           := address
+&nbsp;                      | byteValue
+&nbsp;                      | inputExpression
+&nbsp;                      | peekExpression ;
+&nbsp;addressExpression    := address
+&nbsp;                      | byteValue
+&nbsp;                      | inputExpression
+&nbsp;                      | peekExpression ;
+&nbsp;byteExpression       := byteValue
+&nbsp;                      | inputExpression
+&nbsp;                      | peekExpression ;
+&nbsp;peekExpression       := "p" , expression ;
+&nbsp;inputExpression      := "i" ;
+&nbsp;
+&nbsp;address              := "*" | byteValue ;
+&nbsp;byteValue            := "\" , digit , [ digit , [ digit ] ] ;
+&nbsp;digit                := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+&nbsp;
+&nbsp;comment              := '"' , { commentCharacter } , '"' ;
+&nbsp;commentCharacter     := nonQuoteCharacter | quotedCharacter ;
+&nbsp;quotedCharacter      := "\" , asciiCharacter ;
+&nbsp;nonQuoteCharacter    := asciiCharacter - '"' ;
+&nbsp;whitespaces          := { whitespace } ;
+&nbsp;whitespace           := "\lf" | "\n" | "\r" | "\t" ;
   </pre>
 </p>
 
@@ -1042,8 +1042,7 @@ Decreases the value of the node accessible by the <code>minuendAddress</code> by
   <strong>Implementers' notes:</strong>
   Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code> before each repetition of the loop body, as the active node and its neighborhood are capability of modifications incurred by the processed statements.
   
-  <pre>
-Input:
+  <pre>Input:
   nodeAddress : address
 
 Local:
@@ -1059,8 +1058,7 @@ Compute:
     { Note that the test node must be updated, as the "nodeAddress" }
     { may now point to another node.                                }
     testNode ← graph.getNodeAt (nodeAddress)
-  end if
-  </pre>
+  end if</pre>
 </p>
 
 <p>
@@ -1077,16 +1075,13 @@ Compute:
       <tr>
         <td></td>
         <td>
-          <pre>
-[*
+          <pre>[*
   o*
   -*\1
-]
-          </pre>
+]</pre>
         </td>
         <td>
-          <pre>
-graph.nodeLoop
+          <pre>graph.nodeLoop
 (
   ACTIVE_NODE,
   function ()
@@ -1094,8 +1089,7 @@ graph.nodeLoop
     graph.output(ACTIVE_NODE),
     graph.minus(ACTIVE_NODE, 1)
   }
-)
-          </pre>
+)</pre>
         </td>
       </tr>
     </tbody>
@@ -1150,8 +1144,7 @@ graph.nodeLoop
   <div>
     Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>edgeValue</code>. This paravaunt includes that each edge object, at the end of a loop body and ere the next iteration, is consistent in regard to the stored value. If, for instance, edges are represented by records or classes, storing their value, and at the same time a mapping of edge values to outgoing edge objects is maintained in the node structure, modifying either of the association key and the edge object value should retain parity betwixt the two pieces of information.
   </div>
-  <pre>
-Input:
+  <pre>Input:
   edgeValue : byte
 
 Local:
@@ -1167,8 +1160,7 @@ Compute:
     { Note that the test edge must be updated, as the "edgeValue" }
     { may now point to another edge object.                       }
     edge ← graph.getEdgeWith (edgeValue)
-  end if
-  </pre>
+  end if</pre>
 </p>
 <p>
   <strong>Examples:</strong>
@@ -1184,16 +1176,13 @@ Compute:
       <tr>
         <td>Moves from the active node's edge with the value 1 to the neighbor node while such an edge storing the element 1 exists.</td>
         <td>
-          <pre>
-{\1
+          <pre>{\1
   o*
   s\1
-}
-          </pre>
+}</pre>
         </td>
         <td>
-          <pre>
-graph.edgeLoop
+          <pre>graph.edgeLoop
 (
   ACTIVE_NODE,
   function ()
@@ -1201,8 +1190,7 @@ graph.edgeLoop
     graph.output(ACTIVE_NODE),
     graph.seek(1)
   }
-)
-          </pre>
+)</pre>
         </td>
       </tr>
     </tbody>
