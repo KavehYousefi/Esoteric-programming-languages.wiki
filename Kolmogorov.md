@@ -257,31 +257,31 @@
 
 <h3>ActiveNode</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>*</code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>*</code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Returns the active node as an address.
+  <p><strong>Summary:</strong></p>
+  <p>Returns the active node as an address.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>ACTIVE_NODE : address</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>ACTIVE_NODE : address</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>None.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>None.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -302,31 +302,31 @@
 
 <h3>Byte</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>\</code><i><code>value</code></i>
+  <p><strong>Syntax:</strong></p>
+  <p><code>\ <code><i>value</i></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Returns the byte with the <code>value</code>, which must be a non-negative integer number in the range [0,255].
+  <p><strong>Summary:</strong></p>
+  <p>Returns the byte with the <code><i>value</i></code>, which must be a non-negative integer number in the range [0,255].</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <i><code>value</code></i>
+  <p><strong>Interface:</strong></p>
+  <p><code><i>value</i></code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidByteValue</code> occurs if the <code>value</code> is not an integer number in the range [0,255].</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>None.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -490,31 +490,31 @@
 
 <h3>Peek</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>p <i>nodeAddress</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>p <code><i>nodeAddress</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Returns the value of the node accessible by the <code>nodeAddress</code>.
+  <p><strong>Summary:</strong></p>
+  <p>Returns the value of the node accessible by the <code><i>nodeAddress</i></code>.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>peek (nodeAddress : address) : byte</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>peek (nodeAddress : address) : byte</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>None.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -550,32 +550,32 @@
 
 <h3>Assign</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>a <i>nodeValue</i> <i>edgeValue</i></code>
+  <p><strong>Syntax:</strong></p>
+  <code>a <code><i>nodeValue</i></code> <code><i>edgeValue</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Creates a new node storing the <code>nodeValue</code> and creates a new edge with the <code>edgeValue</code> from the active node to the new node.
+  <p><strong>Summary:</strong></p>
+  <p>Creates a new node storing the <code>nodeValue</code> and creates a new edge with the <code>edgeValue</code> from the active node to the new node.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>assign (nodeValue : byte, edgeValue : byte)</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>assign (nodeValue : byte, edgeValue : byte)</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidByteValueError</code> may occur if the <code>edgeValue</code> violates the valid range [0,255] for byte values.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>A new node storing the <code>nodeValue</code> and a new edge storing the <code>edgeValue</code> are stored in the graph.</li>
     <li>Ensuing from this addition, the connected nodes are modified to reflect their relations, potentially necessitating the removal of an already extant edge bearing the <code>edgeValue</code> from the active node and its previous neighbor along the deprecated edge.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -601,19 +601,19 @@
 
 <h3>Join</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>j <i>fromNodeAddress</i> <i>toNodeAddress</i> <i>edgeValue</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>j <code><i>fromNodeAddress</i></code> <code><i>toNodeAddress</i></code> <code><i>edgeValue</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Connects two already extant nodes, the origin being specified by the <code>fromNodeAddress</code> and the destination specified by the <code>toNodeAddress</code>, by a directed edge with the <code>edgeValue</code>.
+  <p><strong>Summary:</strong></p>
+  <p>Connects two already extant nodes, the origin being specified by the <code>fromNodeAddress</code> and the destination specified by the <code>toNodeAddress</code>, by a directed edge with the <code>edgeValue</code>.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>join (fromNodeAddress : address, toNodeAddress : address, edgeValue : byte)</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>join (fromNodeAddress : address, toNodeAddress : address, edgeValue : byte)</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>fromNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>toNodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
@@ -621,7 +621,7 @@
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>A new edge storing the <code>edgeValue</code> is stored in the graph.</li>
     <li>Ensuing from this addition, the newly connected nodes are modified to reflect their relations, potentially necessitating the removal of an edge from one or two of these endpoints.</li>
@@ -630,19 +630,19 @@
 
 <h3>Output</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>o <i>nodeAddress</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>o <code><i>nodeAddress</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  The output statement <code>o</code> expects the address of a node, interprets the node value as an ASCII character code, and prints to the console the ASCII character corresponding to this code.
+  <p><strong>Summary:</strong></p>
+  <p>The output statement <code>o</code> expects the address of a node, interprets the node value as an ASCII character code, and prints to the console the ASCII character corresponding to this code.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>output (nodeAddress : address) : void</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>output (nodeAddress : address) : void</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
     <li>An error of the type <code>OutputError</code> occurs if the output channel responsible for displaying the ASCII character data fails to respond to the request.</li>
@@ -650,13 +650,13 @@
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>A character will be printed to the output channel.</li>
   </ul>
 <p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -690,7 +690,7 @@
   </table>
 </p>
 <p>
-  <strong>Notes:</strong>
+  <p><strong>Notes:</strong></p>
   <ul>
     <li>Please do not forget that the output command interprets its argument as the address of a node, not as a literal ASCII character code. For example, the instruction <code>o\65</code> will print the value of the node at the address 65; it will not print the character with the ASCII code 65.</li>
   </ul>
