@@ -1292,4 +1292,4 @@ Compute:
 
 <p>[wikipedia2020pointermachine] Wikipedia, <i>Pointer machine - Wikipedia</i>,  [https://en.wikipedia.org/wiki/Pointer_machine], accessed 2021-10-01 — Description of pointer machines, abstract machines which include Kolmogorov-Uspensky</p>
 
-<p>[wikipedia2021abstractmachine] Wikipedia, <i>Abstract machine - Wikipedia</i>, [https://en.wikipedia.org/wiki/Abstract_machine], accessed 2021-10-01 — Definition of the term “abstract machine” to which the Kolmogorov-Uspensky and the Turin machine belong</p>
+<p>[wikipedia2021abstractmachine] Wikipedia, <i>Abstract machine - Wikipedia</i>, [https://en.wikipedia.org/wiki/Abstract_machine], accessed 2021-10-01 — Definition of the term “abstract machine” to which the Kolmogorov-Uspensky and the Turing machine belong</p>
