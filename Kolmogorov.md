@@ -1052,19 +1052,19 @@
   nodeAddress : address
 
 Local:
-  graph       : Graph
-  testNode    : Node
+&nbsp; graph       : Graph
+&nbsp; testNode    : Node
 
 Compute:
-  let testNode ← graph.getNodeAt (nodeAddress)
-  
-  if testNode.value > 0 then
-    { Execute loop body statements. }
-    
-    { Note that the test node must be updated, as the "nodeAddress" }
-    { may now point to another node.                                }
-    testNode ← graph.getNodeAt (nodeAddress)
-  end if</pre>
+&nbsp; let testNode ← graph.getNodeAt (nodeAddress)
+&nbsp; 
+&nbsp; if testNode.value > 0 then
+&nbsp;   { Execute loop body statements. }
+&nbsp;   [...]
+&nbsp;   { Note that the test node must be updated, as the "nodeAddress" }
+&nbsp;   { may now point to another node.                                }
+&nbsp;   testNode ← graph.getNodeAt (nodeAddress)
+&nbsp; end if</pre>
 </p>
 
 <p>
@@ -1154,19 +1154,19 @@ Compute:
   edgeValue : byte
 
 Local:
-  graph     : Graph
-  edge      : Edge
+&nbsp; graph     : Graph
+&nbsp; edge      : Edge
 
 Compute:
-  let edge ← graph.getEdgeWith (edgeValue)
-  
-  if edge ≠ null then
-    { Execute loop body statements. }
-    
-    { Note that the test edge must be updated, as the "edgeValue" }
-    { may now point to another edge object.                       }
-    edge ← graph.getEdgeWith (edgeValue)
-  end if</pre>
+&nbsp; let edge ← graph.getEdgeWith (edgeValue)
+&nbsp; 
+&nbsp; if edge ≠ null then
+&nbsp;   { Execute loop body statements. }
+&nbsp;   [...]
+&nbsp;   { Note that the test edge must be updated, as the "edgeValue" }
+&nbsp;   { may now point to another edge object.                       }
+&nbsp;   edge ← graph.getEdgeWith (edgeValue)
+&nbsp; end if</pre>
 </p>
 <p>
   <strong>Examples:</strong>
