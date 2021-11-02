@@ -81,10 +81,10 @@
 <ul>
   <li>The variable arguments of the print command <code>~^</code>.</li>
   <li>The value (second argument) of a variable declaration <code>~~^</code>.</li>
-  <li>The repetition count induced into the loop end command <code>~~~~~^e^...!</code> --- albeit its evaluation, destined to be discarded, does not bear any practical utility.</li>
+  <li>The repetition count induced into the loop end command <code>~~~~~^e^...!</code> — albeit its evaluation, destined to be discarded, does not bear any practical utility.</li>
 </ul>
 <p>
-  This peculiarity in notation, as much as an encumbrance in regards to convolution --- and albeit not an explicit enunciation in the original specification ---, contributes to the language the ability to describe any argument (input) in terms of both a literal and a variable portion, a trait occupied and driven to perfection in the Tcl programming language. In TEPCS, even variable declarations and the choice between a loop start or end statement, being plain arguments, can avail placeholders.
+  This peculiarity in notation, as much as an encumbrance in regards to convolution — and albeit not an explicit enunciation in the original specification —, contributes to the language the ability to describe any argument (input) in terms of both a literal and a variable portion, a trait occupied and driven to perfection in the Tcl programming language. In TEPCS, even variable declarations and the choice between a loop start or end statement, being plain arguments, can avail placeholders.
 </p>
 
 <h2>EBNF</h2>
@@ -436,7 +436,7 @@ digit               := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 
 <h2>Is Variable Declaration a Prerequisite to Variable Use?</h2>
 <p>
-  TEPCS incorporates an instruction for the declaration of variables. Being not as evolved as a statically typed language, TEPCS might or might not follow the philosophy of permitting access to undeclared variables for reading and writing, assuming some default value --- a caract not alien to dynamically typed and scripting languages. In the face of the examples using declarations for variables prior to their usage, the implementation assumes this step an obligation.
+  TEPCS incorporates an instruction for the declaration of variables. Being not as evolved as a statically typed language, TEPCS might or might not follow the philosophy of permitting access to undeclared variables for reading and writing, assuming some default value — a caract not alien to dynamically typed and scripting languages. In the face of the examples using declarations for variables prior to their usage, the implementation assumes this step an obligation.
 </p>
 
 <h2>May Variables be Declared Multiple Times?</h2>
