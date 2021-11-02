@@ -1268,7 +1268,7 @@ Compute:
 </ol>
 
 
-<h1>Sources</h1>
+<h1>References</h1>
 
 <p>[ackerman2017computability] Nathanael L. Ackerman, Cameron E. Freer, <i>On the computability of graph Turing machines</i> (2017)</p>
 
