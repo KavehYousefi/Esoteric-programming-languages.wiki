@@ -357,15 +357,15 @@
 
 <h3>Input</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>i</code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>i</code></p>
 </p>
 <p>
-  <strong>Summary</strong>:
-  Queries the user for an ASCII character, translates it into its numeric character code, and returns the resulting byte value.
+  <p><strong>Summary</strong>:</p>
+  <p>Queries the user for an ASCII character, translates it into its numeric character code, and returns the resulting byte value.</p>
   
   <div>
-    <u>Input handling:</u>
+    <p><u>Input handling:</u></p>
     <p>
       With respect to the high likelihood of liability to erroneous inputs, this expression is specified not to fail upon any number of invalid attempts, and rather infinitely to request for an appropriate response.
     </p>
@@ -416,7 +416,7 @@
     </p>
   </div>
   <div>
-    <u>Communication:</u>
+    <p><u>Communication:</u></p>
     <p>
       Reception of the character data proceeds by consuming from the standard input, which commonly, but not mandatorily, is tantamount to the console. Albeit the Kolmogorov language lacks facilities for utilizing files as I/O conduits, from a standpoint of conformity a substitution of any divergent data source, for instance, a simple text file, for interactive induction constitutes no breech in the language standard. The following contemplations will yet disregard the variety emanant in resorting to alternative channels — last but not least as the possibilities germinate drastically. Programmers are implored to derive their own conclusions.
     </p>
@@ -446,20 +446,20 @@
   </div>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InputError</code> occurs if the input channel employed for the obtention of an ASCII character exhibits any kind of abnormality which prevents its respondency to the request.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>The input channel will be consumed.</li>
     <li>Optionally, if a prompt message is involved, the output channel will be written to.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -698,31 +698,31 @@
 
 <h3>Seek</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>s <i>nodeAddress</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>s <code><i>nodeAddress</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Changes the active node to the vertex accessible by the <code>nodeAddress</code>.
+  <p><strong>Summary:</strong></p>
+  <p?Changes the active node to the vertex accessible by the <code>nodeAddress</code>.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>seek (destination : address)</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>seek (destination : address)</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>The graph's active node will be changed to the node addressable by the <code>nodeAddress</code>, given that this address does not resolve to the active node itself, indicated by <code>*</code>.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -758,39 +758,39 @@
 
 <h3>Add</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>+ <i>augendAddress</i> <i>addendValue</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>+ <code><i>augendAddress</i></code> <code><i>addendValue</i></code></code>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Increases the value of the node accessible by the <code>augendAddress</code> by the <code>addendValue</code>. The new node value will be clamped into the valid range [0,255] if it violates these boundaries.
+  <p><strong>Summary:</strong></p>
+  <p>Increases the value of the node accessible by the <code>augendAddress</code> by the <code>addendValue</code>. The new node value will be clamped into the valid range [0,255] if it violates these boundaries.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>add (augend : address, addend : byte)</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>add (augend : address, addend : byte)</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
     <li>An error of the type <code>InvalidByteValueError</code> may occur if the <code>edgeValue</code> violates the valid range [0,255] for byte values.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>The value of the node addressable by the <code>augendAddress</code> will be modified.</li>
   </ul>
 </p>
 <p>
-  <strong>Notes:</strong>
+  <p><strong>Notes:</strong></p>
   <ul>
     <li>The <i>add</i> command, otherthwart from most programming language standards, is defined as a statement, not as an expression; a consectary thereof its application as a parameter to other instructions is invalidated. A ramification of this, composite instructions relying upon <i>add</i> returning a value have to be distributed across multiple statements instead of the linkage into a single chain. Let us entertain the following example, assayed merely by its demonstrative as opposed to its practical virtues: We possess a node amenable to the address <code>5</code> and storing the value 65, which maps to the ASCII character <i>A</i>. If we desiderate its modification to the letter <i>B</i>, associated with a character code of 66, we <strong>cannot</strong> state <code>o+\5\1</code>. While the node value will be increased to 66, the <i>add</i> command does not return a value — especially not the result of the addition <i>65 + 1 = 66</i>, as other programming languages would grant. In order to fulfil our intention, we ought to exercise two separate actions: <code>+\5\1 o\5</code>.
     </li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -826,105 +826,112 @@
 
 <h3>Minus</h3>
 
-<strong>Syntax:</strong>
+<p>
+  <p><strong>Syntax:</strong></p>
+  <p><code>- <code><i>minuendAddress</i></code> <code><i>subtrahendValue</i></code></code></p>
+</p>
 
-<code>- <i>minuendAddress</i> <i>subtrahendValue</i></code>
+<p>
+  <p><strong>Summary:</strong></p>
+  <p>Decreases the value of the node accessible by the <code>minuendAddress</code> by the <code>subtrahendValue</code>. The new node value will be clamped into the valid range [0,255] if it violates these boundaries.</p>
+</p>
 
-<strong>Summary:</strong>
+<p>
+  <p><strong>Interface:</strong></p>
+  <p><code>minus (minuend : address, subtrahend : byte)</code></p>
+</p>
 
-Decreases the value of the node accessible by the <code>minuendAddress</code> by the <code>subtrahendValue</code>. The new node value will be clamped into the valid range [0,255] if it violates these boundaries.
+<p>
+  <p><strong>Exceptional situations:</strong></p>
+  <ul>
+    <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
+    <li>An error of the type <code>InvalidByteValueError</code> may occur if the <code>edgeValue</code> violates the valid range [0,255] for byte values.</li>
+  </ul>
+</p>
 
-<strong>Interface:</strong>
+<p>
+  <p><strong>Side effects:</strong></p>
+  <ul>
+    <li>The value of the node addressable by the <code>minuendAddress</code> will be modified.</li>
+  </ul>
+</p>
 
-<code>minus (minuend : address, subtrahend : byte)</code>
+<p>
+  <p><strong>Notes:</strong></p>
+  <ul>
+    <li>The <i>minus</i> command, otherthwart from most programming language standards, is defined as a statement, not as an expression; a consectary thereof conditions that its application as a parameter to other instructions is invalidated.</li>
+  </ul>
+</p>
 
-<strong>Exceptional situations:</strong>
-
-<ul>
-  <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
-  <li>An error of the type <code>InvalidByteValueError</code> may occur if the <code>edgeValue</code> violates the valid range [0,255] for byte values.</li>
-</ul>
-
-<strong>Side effects:</strong>
-
-<ul>
-  <li>The value of the node addressable by the <code>minuendAddress</code> will be modified.</li>
-</ul>
-
-<strong>Notes:</strong>
-
-<ul>
-  <li>The <i>minus</i> command, otherthwart from most programming language standards, is defined as a statement, not as an expression; a consectary thereof conditions that its application as a parameter to other instructions is invalidated.</li>
-</ul>
-
-<strong>Examples:</strong>
-
-<table>
-  <thead>
-    <tr>
-      <th>Intention</th>
-      <th>Kolmogorov code</th>
-      <th>Interface code</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Decrease the value of the active node by the quantity 5.</td>
-      <td><code>-*\5</code></td>
-      <td><code>graph.minus(ACTIVE_NODE, 5)</code></td>
-    </tr>
-    <tr>
-      <td>Decrease the value of the node at the address 100 by the quantity 5.</td>
-      <td><code>-\100\5</code></td>
-      <td><code>graph.minus(100, 5)</code></td>
-    </tr>
-    <tr>
-      <td>Decrease the value of the node at the address 100 by the value of the node at the address 4.</td>
-      <td><code>-\100p\4</code></td>
-      <td><code>graph.minus(100, graph.getNodeAt(4).getValue())</code></td>
-    </tr>
-    <tr>
-      <td>Decrease the value of the node at the address 100 by the user input.</td>
-      <td><code>-\100i</code></td>
-      <td><code>graph.minus(100, getInput())</code></td>
-    </tr>
-    <tr>
-      <td>Decrease the value of the node at the address 100 by its own value, thus setting it to zero (0).</td>
-      <td><code>-\100p\100</code></td>
-      <td><code>graph.minus(100, graph.getNodeAt(100).getValue())</code></td>
-    </tr>
-  </tbody>
-</table>
+<p>
+  <p><strong>Examples:</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Intention</th>
+        <th>Kolmogorov code</th>
+        <th>Interface code</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Decrease the value of the active node by the quantity 5.</td>
+        <td><code>-*\5</code></td>
+        <td><code>graph.minus(ACTIVE_NODE, 5)</code></td>
+      </tr>
+      <tr>
+        <td>Decrease the value of the node at the address 100 by the quantity 5.</td>
+        <td><code>-\100\5</code></td>
+        <td><code>graph.minus(100, 5)</code></td>
+      </tr>
+      <tr>
+        <td>Decrease the value of the node at the address 100 by the value of the node at the address 4.</td>
+        <td><code>-\100p\4</code></td>
+        <td><code>graph.minus(100, graph.getNodeAt(4).getValue())</code></td>
+      </tr>
+      <tr>
+        <td>Decrease the value of the node at the address 100 by the user input.</td>
+        <td><code>-\100i</code></td>
+        <td><code>graph.minus(100, getInput())</code></td>
+      </tr>
+      <tr>
+        <td>Decrease the value of the node at the address 100 by its own value, thus setting it to zero (0).</td>
+        <td><code>-\100p\100</code></td>
+        <td><code>graph.minus(100, graph.getNodeAt(100).getValue())</code></td>
+      </tr>
+    </tbody>
+  </table>
+</p>
 
 <h3>RemoveNode</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>R <i>nodeAddress</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>R <code><i>nodeAddress</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Removes the node accessible by the <code>nodeAddress</code>. The address may not resolve to the active node itself, that is, to <code>*</code>.
+  <p><strong>Summary:</strong></p>
+  <p>Removes the node accessible by the <code>nodeAddress</code>. The address may not resolve to the active node itself, that is, to <code>*</code>.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>removeNode (nodeAddress : address) : void</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>removeNode (nodeAddress : address) : void</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node.</li>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> resolves to the active node.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>The node addressable by the <code>nodeAddress</code> will be removed from the graph.</li>
     <li>Ensuing from this action, all incoming and outgoing edges will be deleted from the removed node. Likewise, all nodes opposite to the removed node will disassociate the deleted edges.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -945,32 +952,32 @@ Decreases the value of the node accessible by the <code>minuendAddress</code> by
 
 <h3>RemoveEdge</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>r <i>edgeValue</i></code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>r <code><i>edgeValue</i></code></code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Removes the edge outgoing from the active node and containing <code>edgeValue</code>.
+  <p><strong>Summary:</strong></p>
+  <p>Removes the edge outgoing from the active node and containing <code>edgeValue</code>.</p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>removeEdge (edgeValue : byte) : void</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>removeEdge (edgeValue : byte) : void</code></p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>MissingEdgeError</code> occurs if the <code>edgeValue</code> does not match the value stored in any of the outgoing edges of the active node.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>The outgoing edge of the active node edge storing he <code>edgeValue</code> will be removed from the graph.</li>
     <li>Ensuing from this action, the two endpoints of the removed edge will disassociate from it.</li>
   </ul>
 </p>
 <p>
-  <strong>Examples:</strong>
+  <p><strong>Examples:</strong></p>
   <table>
     <thead>
       <tr>
@@ -996,53 +1003,52 @@ Decreases the value of the node accessible by the <code>minuendAddress</code> by
 
 <h3>Node Loop</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>[nodeAddress statement...]</code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>[<code><i>nodeAddress</i></code> <code><i>statement...</i></code>]</code></p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>graph.nodeLoop (testNodeAddress : address, body : (function () : void))</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>graph.nodeLoop (testNodeAddress : address, body : (function () : void))</code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Executes the series of zero or more <code>statements</code> as long as the node specified by the <code>nodeAddress</code> bears a value greater than zero (0). The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the node loop section.
+  <p><strong>Summary:</strong></p>
+  <p>Executes the series of zero or more <code>statements</code> as long as the node specified by the <code>nodeAddress</code> bears a value greater than zero (0). The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the node loop section.</p>
 </p>
 <p>
-  <strong>Description:</strong>
-  <div>
+  <p><strong>Description:</strong></p>
+  <p>
     The <i>NodeLoop</i> provides a facility for repeated execution of a body of statements, the continuation of which depends upon a specific node's value.
-  </div>
-  <div>
+  </p>
+  <p>
     A <code>nodeAddress</code> must be provided, designating the edge value which, following from the active node, determines the test node for the current iteration. The edge amenable to this address is queried, at the node opposite to the active one along this edge observed. If the value stored in this test node is greater than zero (0), the statements in the loop body will be executed in the order of their occurrence; otherwise, the <i>NodeLoop</i> is immediately aborted, continuing with the next commands, if any. Note that upon each iteration, as the incipient action, the node address will be employed to find the test node. This means that the actual node under scrutinity might alter if the loop body introduces modifications conducting such a response; this includes, among others:
     <ul>
       <li>The edge bearing the <code>nodeAddress</code> is removed and a new edge with the same address connecting to a different node is inserted.</li>
       <li>The active node is modified using the <i>seek</i> (<code>s</code>) statement, which can associate the edge bearing the <code>nodeAddress</code> with a different node.</li>
       <li>The <code>nodeAddress</code> might be invalidated by an operation, including any of those state above, which designates the <i>NodeLoop</i> itself as faulty, ultimately conditioning an error.</li>
     </ul>
-  </div>
+  </p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>An error of the type <code>InvalidNodeAddressError</code> occurs if the <code>nodeAddress</code> does not match the value stored in any of the outgoing edges of the active node at any instant when the termination condition is checked, that is, immediately before the execution of the <code>statement</code>s.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>No intrinsic side effects exist.</li>
     <li>However, statements inside of the loop body may introduce such effects.</li>
   </ul>
 </p>
 <p>
-  <strong>Users' notes:</strong>
-  Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>nodeAddress</code>. This paravaunt includes that the active node, at the end of the loop body and ere the next iteration check, at least contains an edge addressable with the <code>nodeAddress</code>.
+  <p><strong>Users' notes:</strong></p>
+  <p>Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>nodeAddress</code>. This paravaunt includes that the active node, at the end of the loop body and ere the next iteration check, at least contains an edge addressable with the <code>nodeAddress</code>.</p>
 </p>
 <p>
-  <strong>Implementers' notes:</strong>
-  Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code> before each repetition of the loop body, as the active node and its neighborhood are capability of modifications incurred by the processed statements.
-  
-  <pre>Input:
+  <p><strong>Implementers' notes:</strong></p>
+  <p>Do not reuse the node object associated with the <code>nodeAddress</code> for repeated indagation, but instead query the currently amenable edge with the <code>nodeAddress</code> before each repetition of the loop body, as the active node and its neighborhood are capability of modifications incurred by the processed statements.</p>
+<pre>Input:
   nodeAddress : address
 
 Local:
@@ -1098,52 +1104,52 @@ Compute:
 
 <h3>Edge Loop</h3>
 <p>
-  <strong>Syntax:</strong>
-  <code>{edgeAddress statement...}</code>
+  <p><strong>Syntax:</strong></p>
+  <p><code>{<code><i>edgeAddress</code></i> <code><i>statement...</i></code>}</code></p>
 </p>
 <p>
-  <strong>Interface:</strong>
-  <code>graph.edgeLoop (testEdgeValue : byte, body : (function () : void))</code>
+  <p><strong>Interface:</strong></p>
+  <p><code>graph.edgeLoop (testEdgeValue : byte, body : (function () : void))</code></p>
 </p>
 <p>
-  <strong>Summary:</strong>
-  Executes the series of zero or more <code>statements</code> as long as an outgoing edge storing the <code>edgeValue</code> exists for the active node. The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the edge loop section.
+  <p><strong>Summary:</strong></p>
+  <p>Executes the series of zero or more <code>statements</code> as long as an outgoing edge storing the <code>edgeValue</code> exists for the active node. The first occasion on which this condition fails its satisfaction results in the continuation of the program with the source portion immediately following the edge loop section.</p>
 </p>
 <p>
-  <strong>Description:</strong>
-  <div>
+  <p><strong>Description:</strong></p>
+  <p>
     The <i>EdgeLoop</i> provides a facility for repeated execution of a body of statements, the continuation of which depends upon a specific edge's existence as an outgoing connection from the active node.
-  </div>
-  <div>
+  </p>
+  <p>
     An <code>edgeValue</code> must be provided, designating the edge value which, following from the active node, determines the outgoing test edge for the current iteration. The edge amenable to this value is searched; its presence, if attested, incites another repetition of the loop body; otherwise, no leaving edge with such an element being found, the <i>EdgeLoop</i> is immediately aborted, continuing with the following commands, if any. Note that upon each iteration, as the incipient action, the edge value will be tested. This means that the actual edge under scrutinity, if represented by a dedicated object in an implementation, might alter if the loop body introduces modifications conducting such a response.
-  </div>
-  <div>
+  </p>
+  <p>
     The following actions might induce an effective alteration of the program in regard to the test edge:
     <ul>
       <li>The edge bearing the <code>edgeValue</code> is removed.</li>
       <li>One of the endpoint nodes connected to the edge bearing the <code>edgeValue</code> is removed, which mandatorily destroys the connecting edge itself.</li>
       <li>The active node is modified using the <i>seek</i> (<code>s</code>) statement, which can lead into a node not being associated with an outgoing edge bearing the <code>edgeValue</code>.</li>
     </ul>
-  </div>
+  </p>
 </p>
 <p>
-  <strong>Exceptional situations:</strong>
+  <p><strong>Exceptional situations:</strong></p>
   <ul>
     <li>None.</li>
   </ul>
 </p>
 <p>
-  <strong>Side effects:</strong>
+  <p><strong>Side effects:</strong></p>
   <ul>
     <li>No intrinsic side effects exist.</li>
     <li>However, statements inside of the loop body may introduce such effects.</li>
   </ul>
 </p>
 <p>
-  <strong>Implementers' notes:</strong>
-  <div>
+  <p><strong>Implementers' notes:</strong></p>
+  <p>
     Ascertain that the statements in the loop body, when altering the graph topology, yet maintain consistency with respect to the <code>edgeValue</code>. This paravaunt includes that each edge object, at the end of a loop body and ere the next iteration, is consistent in regard to the stored value. If, for instance, edges are represented by records or classes, storing their value, and at the same time a mapping of edge values to outgoing edge objects is maintained in the node structure, modifying either of the association key and the edge object value should retain parity betwixt the two pieces of information.
-  </div>
+  </p>
   <pre>Input:
   edgeValue : byte
 
