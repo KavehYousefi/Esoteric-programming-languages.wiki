@@ -3,7 +3,7 @@
 
 <h1>History</h1>
 <p>
-  Coeus has been introduced on [https://esolangs.org/wiki/Main_Page Esolang] on October 2, 2020 by the community user Tetrapyronia. The esoteric programming language is described as a derivation of concepts promulgated by [https://esolangs.org/wiki/Collatz_function#Reduction_to_3-cell_brainfuck 3-cell brainfuck], itself a constricted version of [https://esolangs.org/wiki/Brainfuck brainfuck] operating on three cells, each storing one non-negative number of no upper bound.
+  Coeus has been introduced on <a href="https://esolangs.org/wiki/Main_Page" target="_blank">Esolang</a> on October 2, 2020 by the community user Tetrapyronia. The esoteric programming language is described as a derivation of concepts promulgated by <a href="https://esolangs.org/wiki/Collatz_function#Reduction_to_3-cell_brainfuck" target="_blank">3-cell brainfuck</a>, itself a constricted version of <a href="https://esolangs.org/wiki/Brainfuck" target="_blank">brainfuck</a> operating on three cells, each storing one non-negative number of no upper bound.
 </p>
 
 
