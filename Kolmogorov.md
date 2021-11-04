@@ -1270,32 +1270,32 @@ Compute:
 
 <h1>References</h1>
 
-<p>[ackerman2017computability] Nathanael L. Ackerman, Cameron E. Freer, <i>On the computability of graph Turing machines</i> (2017)</p>
+<p>[ackerman2017computability] Nathanael L. Ackerman, Cameron E. Freer, <i>On the computability of graph Turing machines</i> (2017).</p>
 
-<p>[ackerman2017graph] Nathanael L. Ackerman, Cameron E. Freer, <i>Graph Turing Machines</i> (2017)</p>
+<p>[ackerman2017graph] Nathanael L. Ackerman, Cameron E. Freer, <i>Graph Turing Machines</i> (2017).</p>
 
-<p>[blass2004algorithms] Andreas Blass, Yuri Gurevich, <i>Algorithms: A Quest for Absolute Definitions</i> (2004)</p>
+<p>[blass2004algorithms] Andreas Blass, Yuri Gurevich, <i>Algorithms: A Quest for Absolute Definitions</i> (2004).</p>
 
-<p>[dershowitz2012formalizationshort] Nachum Dershowitz, Evgenia Falkovich, <i>A Formalization and Proof of the Extended Church-Turing Thesis</i> (2012)</p>
+<p>[dershowitz2012formalizationshort] Nachum Dershowitz, Evgenia Falkovich, <i>A Formalization and Proof of the Extended Church-Turing Thesis</i> (2012).</p>
 
-<p>[esolang2019kolmogorovmachine] Various, <i>Kolmogorov machine - Esolang</i>, [https://esolangs.org/wiki/Kolmogorov_machine Kolmogorov machine], accessed 2021-01-03</p>
+<p>[esolang2019kolmogorovmachine] Various, <i>Kolmogorov machine - Esolang</i>, <a href="https://esolangs.org/wiki/Kolmogorov_machine Kolmogorov machine" target="_blank">https://esolangs.org/wiki/Kolmogorov_machine Kolmogorov machine</a>, accessed 2021-01-03.</p>
 
-<p>[esolang2021kolmogorov] Johnny Thorbjorn Morrice, <i>Kolmogorov - Esolang</i>, [https://esolangs.org/wiki/Kolmogorov], accessed 2021</p>
+<p>[esolang2021kolmogorov] Johnny Thorbjorn Morrice, <i>Kolmogorov - Esolang</i>, <a href="https://esolangs.org/wiki/Kolmogorov" target="_blank">https://esolangs.org/wiki/Kolmogorov</a>, accessed 2021.</p>
 
-<p>[gurevich1993kolmogorov] Yuri Gurevich, <i>On Kolmogorov Machines and Related Issues</i> (1993)</p>
+<p>[gurevich1993kolmogorov] Yuri Gurevich, <i>On Kolmogorov Machines and Related Issues</i> (1993).</p>
 
-<p>[levashkin2020kolmogorov] Sergei Levashkin, Victor Alexandrov, Adolfo Guzmán-Arenas, <i>Kolmogorov's Legacy: Algorithmic Theory of Informatics and Kolmogorov Programmable Technology</i> (2020)</p>
+<p>[levashkin2020kolmogorov] Sergei Levashkin, Victor Alexandrov, Adolfo Guzmán-Arenas, <i>Kolmogorov's Legacy: Algorithmic Theory of Informatics and Kolmogorov Programmable Technology</i> (2020).</p>
 
-<p>[morrice2009bottles] Johnny Thorbjorn Morrice, <i>99 Bottles of Beer | Language Kolmogorov</i>, [http://www.99-bottles-of-beer.net/language-kolmogorov-2000.html] — The “99 bottles of beer” program, presented by the creator of the Kolmogorov progamming language</p>
+<p>[morrice2009bottles] Johnny Thorbjorn Morrice, <i>99 Bottles of Beer | Language Kolmogorov</i>, <a href="http://www.99-bottles-of-beer.net/language-kolmogorov-2000.html" target="_blank">http://www.99-bottles-of-beer.net/language-kolmogorov-2000.html</a> — The “99 bottles of beer” program, presented by the creator of the Kolmogorov progamming language.</p>
 
-<p>[schumann2013towards] Andrew Schumann, Krzysztof Pancerz, <i>Towards an Object-Oriented Programming Language for Physarum Polycephalum Computing</i> (2013)</p>
+<p>[schumann2013towards] Andrew Schumann, Krzysztof Pancerz, <i>Towards an Object-Oriented Programming Language for Physarum Polycephalum Computing</i> (2013).</p>
 
-<p>[sieg1996kgraph] Wilfried Sieg, John Byrnes, <i>K-graph Machines: generalizing Turing's machines and arguments</i> (1996)</p>
+<p>[sieg1996kgraph] Wilfried Sieg, John Byrnes, <i>K-graph Machines: generalizing Turing's machines and arguments</i> (1996).</p>
 
-<p>[sieg1996kgraphlectnote] Wilfried Sieg, John Byrnes, <i>K-graph Machines: Generalizing Turing's Machines and Arguments</i> (1996)</p>
+<p>[sieg1996kgraphlectnote] Wilfried Sieg, John Byrnes, <i>K-graph Machines: Generalizing Turing's Machines and Arguments</i> (1996).</p>
 
-<p>[sieg1996kgraphpaper] Wilfried Sieg, John Byrnes, <i>K-graph Machines: generalizing Turing's machines and arguments</i> (1996)</p>
+<p>[sieg1996kgraphpaper] Wilfried Sieg, John Byrnes, <i>K-graph Machines: generalizing Turing's machines and arguments</i> (1996).</p>
 
-<p>[wikipedia2020pointermachine] Wikipedia, <i>Pointer machine - Wikipedia</i>,  [https://en.wikipedia.org/wiki/Pointer_machine], accessed 2021-10-01 — Description of pointer machines, abstract machines which include Kolmogorov-Uspensky</p>
+<p>[wikipedia2020pointermachine] Wikipedia, <i>Pointer machine - Wikipedia</i>, <a href="https://en.wikipedia.org/wiki/Pointer_machine" target="_blank">https://en.wikipedia.org/wiki/Pointer_machine</a>, accessed 2021-10-01 — Description of pointer machines, abstract machines which include Kolmogorov-Uspensky.</p>
 
-<p>[wikipedia2021abstractmachine] Wikipedia, <i>Abstract machine - Wikipedia</i>, [https://en.wikipedia.org/wiki/Abstract_machine], accessed 2021-10-01 — Definition of the term “abstract machine” to which the Kolmogorov-Uspensky and the Turing machine belong</p>
+<p>[wikipedia2021abstractmachine] Wikipedia, <i>Abstract machine - Wikipedia</i>, <a href="https://en.wikipedia.org/wiki/Abstract_machine" target="_blank">https://en.wikipedia.org/wiki/Abstract_machine</a>, accessed 2021-10-01 — Definition of the term “abstract machine” to which the Kolmogorov-Uspensky and the Turing machine belong.</p>
