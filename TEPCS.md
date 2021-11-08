@@ -23,7 +23,7 @@
   The tilde <code>~</code> introduces a command, with its presence acting in the agency of a designation, and the tally of consecutive occurrences denominating the actual type. Each command starts with one to five instances of this symbol in immediate adjacency, followed by zero or more arguments, and terminated by an ecphoneme (<code>!</code>). Factually, command names exist in the form of tilde sequences only, not descriptive names as in most other programming languages.
 </p>
 <p>
-  Prior to a thorough disquisition, the following apercu shall project the roles of these four fundamental tokens:
+  Prior to a thorough disquisition, the following aperçu shall project the roles of these four fundamental tokens:
 </p>
 <table>
   <thead>
