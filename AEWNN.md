@@ -660,7 +660,7 @@ digit          := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 <p>
   <p><strong>Description:</strong></p>
   <p>
-    Increments the value of the <i>VariableWithNoName</i>.
+    Increments the value of the <i>VariableWithNoName</i> by one.
   </p>
 </p>
 <p>
@@ -872,7 +872,7 @@ digit          := "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 <h2>Reset</h2>
 <p>
   <p><strong>Signature:</strong></p>
-  <p><code>r2<code></code></p>
+  <p><code>r2</code></p>
 </p>
 <p>
   <p><strong>Arguments:</strong></p>
