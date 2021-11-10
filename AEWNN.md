@@ -305,7 +305,7 @@ end procedure
 
 <h2>Numbers</h2>
 <p>
-  Numbers are integrated into the language in the form of non-negative integer numbers. Literals are stated directly merely in the context of an iteration construct's repetition tally. Intermediatary usages include the augmentation of the <i>VariableWithNoValue</i>, in which case the interval of [0,52] must be abided with stricture.
+  Numbers are integrated into the language in the form of non-negative integer numbers. Literals are stated directly merely in the context of an iteration construct's repetition tally. Intermediatary usages include the augmentation of the <i>VariableWithNoName</i>, in which case the interval of [0,52] must be abided with stricture.
 </p>
 
 <h2>Variables</h2>
