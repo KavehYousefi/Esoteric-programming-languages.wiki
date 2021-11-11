@@ -315,7 +315,7 @@ end procedure
 
 <h2>Disambiguity of Characters</h2>
 <p>
-  As stated above, the lack of overlapping distinguishes the name of a command from a variable. The following table describes the the discrimination betwixt these entities along the axis of the letters:
+  As stated above, the lack of overlapping distinguishes the name of a command from a variable. The following table describes the discrimination betwixt these entities along the axis of the characters, expressing in a juxtaposition a character and its role in a piece of AEWNN code:
 </p>
 <table>
   <thead>
