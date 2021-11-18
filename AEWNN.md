@@ -310,7 +310,7 @@ end procedure
 
 <h2>Variables</h2>
 <p>
-  AEWNN distinguished betwixt two categories of variables: the singular <i>VariableWithNoName</i> and the letter variables. The <i>VariableWithNoName</i> exists and exercises latently, never being stated directly in the program code. Letter variables, on the other hand, are specified in a visible manner, addressed by a single character.
+  AEWNN distinguishes betwixt two categories of variables: the singular <i>VariableWithNoName</i> and the letter variables. The <i>VariableWithNoName</i> exists and exercises latently, never being stated directly in the program code. Letter variables, on the other hand, are specified in a visible manner, addressed by a single character.
 </p>
 
 <h2>Disambiguity of Characters</h2>
