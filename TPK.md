@@ -78,12 +78,12 @@ end procedure
     
     ;; Initialize the vector "a" with user-supplied data.
     (loop for i of-type (integer 0 11) from 0 upto 10 by 1 do
-      (setf (svref a i) (read)))
+      (setf (aref a i) (read)))
     
     ;; Compute the result of the function "f" applied to each element of
     ;; the vector "a" and reacts appropriately.
     (loop for i of-type (integer -1 10) from 10 downto 0 by 1 do
-      (let ((y (f (svref a i))))
+      (let ((y (f (aref a i))))
         (declare (type real y))
         (if (> y 400)
           (format T "~&~a TOO LARGE" i)
@@ -172,14 +172,14 @@ end function
     (declare (type (vector integer 22) a))
     
     (loop for i of-type (integer 0 23) from 0 upto 21 by 2 do
-      (setf (svref a i) (random 10)))
+      (setf (aref a i) (random 10)))
     
     (loop for i of-type (integer -2 21) from 20 downto 0 by 2 do
-      (let ((y (f (svref a i))))
+      (let ((y (f (aref a i))))
         (declare (type integer y))
         (if (> y 400)
-          (setf (svref a (+ i 1)) 999)
-          (setf (svref a (+ i 1)) y))))
+          (setf (aref a (+ i 1)) 999)
+          (setf (aref a (+ i 1)) y))))
     (the (vector integer 22) a)))
 </pre>
 
