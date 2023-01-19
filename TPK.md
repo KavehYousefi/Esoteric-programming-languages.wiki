@@ -154,8 +154,8 @@ end function
 </p>
 
 <pre>
-(declaim (ftype (function (integer) integer) f))
-(declaim (ftype (function ()        *)       TPK))
+(declaim (ftype (function (integer) integer)             f))
+(declaim (ftype (function ()        (vector integer 22)) TPK))
 
 (defun f (tee)
   "Computes a series of rather expensive arithmetic operations in the
@@ -171,6 +171,7 @@ end function
   (let ((a (make-array 22 :element-type 'integer :initial-element 0)))
     (declare (type (vector integer 22) a))
     
+    ;; Initialize the input sequence A.
     (loop for i of-type (integer 0 23) from 0 upto 21 by 2 do
       (setf (aref a i) (random 10)))
     
@@ -180,6 +181,7 @@ end function
         (if (> y 400)
           (setf (aref a (+ i 1)) 999)
           (setf (aref a (+ i 1)) y))))
+    
     (the (vector integer 22) a)))
 </pre>
 
