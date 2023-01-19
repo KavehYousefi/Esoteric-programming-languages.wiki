@@ -129,7 +129,10 @@ function TPK_integer ()
   INPUT:
     None.
   OUTPUT:
-    None.
+    The twenty-two elements data vector, composed of each actual
+    datum followed either by its f function result when employed
+    as its input, or by the sentinel 999 which designates an
+    overflow during the computation of f.
   let a ← (a[1], a[2], …, a[22]), with a[i] ∈ integer
   
   for i ← 1 up to 21 by 2
