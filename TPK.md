@@ -93,24 +93,40 @@ end procedure
 
 <h1>Variability</h1>
 <p>
-  The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accommodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
-</p>
-<p>
-  Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. A ramification of the simplified number set, the only operation affected by this modification, <i>sqrt</i>, must be redefined in its specification. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
-</p>
-<p>
-  For systems impounded to numeric output only, the error signaling, whether by a condition mechanism or visual display, can be substituted by the sentinel value 999.
-</p>
-<p>
-  An utter lack of input and output facilities may be countered by obtaining the input sequence <i>a</i> from a different source, or even pretending its external provision while literally composing the data. The output messages' lacuna will then be rectified with the help of a dedicated result vector of 22 elements <i>b = (b<sub>1</sub>, b<sub>2</sub>, …, b<sub>22</sub>)</i>. Objects at the eleven odd indices, namely <i>b<sub>1</sub>, b<sub>3</sub>, b<sub>5</sub>, b<sub>7</sub>, b<sub>9</sub>, b<sub>11</sub>, b<sub>13</sub>, b<sub>15</sub>, b<sub>17</sub>, b<sub>19</sub>, b<sub>21</sub></i>, contain copies of the input data of <i>a</i>; the second moeity, comprising the eleven even-indexed places <i>b<sub>2</sub>, b<sub>4</sub>, b<sub>6</sub>, b<sub>8</sub>, b<sub>10</sub>, b<sub>12</sub>, b<sub>14</sub>, b<sub>16</sub>, b<sub>18</sub>, b<sub>20</sub>, b<sub>22</sub></i>, carry the result values for the preceding odd-indexed input elements. The structure hence conforms to: <i>b = (a<sub>1</sub>, f(a<sub>1</sub>), a<sub>2</sub>, f(a<sub>2</sub>), …, a<sub>11</sub>, f(a<sub>11</sub>))</i>. In conformance with the above stated sentinel for overflows, an inflicted function result in <i>b</i> is set to 999.
-</p>
-<p>
-  Finally, the overflow behavior, if not accomplishable by a system under the conditions limned in the pseudocode, for instance by reporting an exceptional situation or returning a special entity such as <i>infinity</i> (&infin;) or <i>not a number</i> (NaN), can be simulated by choice of a certain threshold whose transgression will be regarded tantamount to an unsound occasion. Knuth and Pardo established the constant integer value 400 as the supremum for a function result of <i>f(x)</i>, above which an overflow shall be imputed.
-</p>
-<p>
-  A pseudocode expression is the following:
-</p>
-
+  <p>
+    The above delineated version incorporates a thoroughly general and abstract view of the TPK. In order to accommodate for commonly encountered limitations of potential target machines, certain aspects have been homologated by the originators to deviate.
+  </p>
+  
+  <h2>Integers in lieu of Real Numbers</h2>
+  <p>
+    Imprimis, the constraint regarding real-valued input may be alleviated for systems with integers as only numeric objects to resort to the native type. A ramification of the simplified number set, the only operation affected by this modification, <i>sqrt</i>, must be redefined in its specification. Let <i>isqrt(x)</i> be a square root computation function, accepting an integer argument <i>x</i> and returning a non-negative integer result. If defined on such a restricted machine, <i>isqrt(x)</i> must yield a result less than or equal to the real-valued analog <i>sqrt(t)</i>, with a real-typed input <i>t</i> corresponding to the integer version <i>x</i>; that is: <i>isqrt(x) &le; sqrt(t)</i>.
+  </p>
+  
+  <h2>Numerical Messages</h2>
+  <p>
+    For systems impounded to numeric output only, the error signaling, whether by a condition mechanism or visual display, can be substituted by the sentinel value 999.
+  </p>
+  
+  <h2>Alternative Input</h2>
+  <p>
+    An utter lack of input and output facilities may be countered by obtaining the input sequence <i>a</i> from a different source, or even pretending its external provision while literally composing the data. The concrete provenance resolves to the system's capacities and may subsume into such primitive exertions as fixed literals, as well as the more aleatory choice of random numbers.
+  </p>
+  
+  <h2>Collocation of Results in the Data Vector instead of Outputs</h2>
+  <p>
+    The output messages' lacuna will then be rectified with the help of a dedicated result vector of 22 elements <i>b = (b<sub>1</sub>, b<sub>2</sub>, …, b<sub>22</sub>)</i>. Objects at the eleven odd indices, namely <i>b<sub>1</sub>, b<sub>3</sub>, b<sub>5</sub>, b<sub>7</sub>, b<sub>9</sub>, b<sub>11</sub>, b<sub>13</sub>, b<sub>15</sub>, b<sub>17</sub>, b<sub>19</sub>, b<sub>21</sub></i>, contain copies of the input data of <i>a</i>; the second moeity, comprising the eleven even-indexed places <i>b<sub>2</sub>, b<sub>4</sub>, b<sub>6</sub>, b<sub>8</sub>, b<sub>10</sub>, b<sub>12</sub>, b<sub>14</sub>, b<sub>16</sub>, b<sub>18</sub>, b<sub>20</sub>, b<sub>22</sub></i>, carry the result values for the preceding odd-indexed input elements. The structure hence conforms to: <i>b = (a<sub>1</sub>, f(a<sub>1</sub>), a<sub>2</sub>, f(a<sub>2</sub>), …, a<sub>11</sub>, f(a<sub>11</sub>))</i>. In conformance with the above stated sentinel for overflows, an inflicted function result in <i>b</i> is set to 999.
+  </p>
+  
+  <h2>Overflow Simulation</h2>
+  <p>
+    Finally, the overflow behavior, if not accomplishable by a system under the conditions limned in the pseudocode, for instance by reporting an exceptional situation or returning a special entity such as <i>infinity</i> (&infin;) or <i>not a number</i> (NaN), can be simulated by choice of a certain threshold whose transgression will be regarded tantamount to an unsound occasion. Knuth and Pardo established the constant integer value 400 as the supremum for a function result of <i>f(x)</i>, above which an overflow shall be imputed.
+  </p>
+  
+  <p>
+    <p>
+      A pseudocode expression is the following:
+    </p>
+    
 <pre>
 { The function to apply on each element of sequence "a". }
 function f(t)
@@ -152,9 +168,9 @@ function TPK_integer ()
 end function
 </pre>
 
-<p>
-  This implementation in Common Lisp relies on the aforementioned principles, administering to the input data creation a randomization algorithm.
-</p>
+  <p>
+    This implementation in Common Lisp relies on the aforementioned principles, administering to the input data creation a randomization algorithm.
+  </p>
 
 <pre>
 (declaim (ftype (function (integer) integer)             f))
@@ -187,6 +203,8 @@ end function
     
     (the (vector integer 22) a)))
 </pre>
+  </p>
+</p>
 
 
 <h1>Capabilities</h1>
