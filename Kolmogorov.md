@@ -152,7 +152,7 @@
 
 <h2>Comments</h2>
 <p>
-  In the exact same fashion as whitespaces, comments may be inserted into the source code. A comment is introduced by a double quote character <code>"</code> and terminated by the occurrence of a second one. Zero or more ASCII characters may be embraced by these demarcations, and any such, even a double quote, can be contained by escaping, doing so in prepending a backlash to the character.
+  In the exact same fashion as whitespaces, comments may be inserted into the source code. A comment is introduced by a double quote character <code>"</code> and terminated by the occurrence of a second one. Zero or more ASCII characters may be embraced by these demarcations, and any such, even a double quote, can be contained by escaping, doing so in prepending a backslash to the character.
 </p>
 
 <h2>Grammar</h2>
