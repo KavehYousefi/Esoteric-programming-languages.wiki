@@ -81,7 +81,7 @@ end procedure
       (setf (aref a i) (read)))
     
     ;; Compute the result of the function "f" applied to each element of
-    ;; the vector "a" and reacts appropriately.
+    ;; the vector "a" and react appropriately.
     (loop for i of-type (integer -1 10) from 10 downto 0 by 1 do
       (let ((y (f (aref a i))))
         (declare (type real y))
