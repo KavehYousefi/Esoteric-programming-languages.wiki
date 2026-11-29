@@ -72,7 +72,7 @@ end procedure
   (the real (+ (sqrt (abs tee)) (* 5 (expt tee 3)))))
 
 (defun TPK ()
-  "Implements the TPK algorithm."
+  "Implements the TPK algorithm and returns no value."
   (let ((a (make-array 11 :element-type 'real :initial-element 0.0)))
     (declare (type (vector real 11) a))
     
@@ -87,7 +87,8 @@ end procedure
         (declare (type real y))
         (if (> y 400)
           (format T "~&~a TOO LARGE" i)
-          (format T "~&~a ~a" i y))))))
+          (format T "~&~a ~a" i y)))))
+  (values))
 </pre>
 
 
