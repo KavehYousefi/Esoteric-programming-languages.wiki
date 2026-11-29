@@ -62,8 +62,8 @@ end procedure
 </p>
 
 <pre>
-(declaim (ftype (function (real) real) f))
-(declaim (ftype (function ()     *)    TPK))
+(declaim (ftype (function (real) real)     f))
+(declaim (ftype (function ()     (values)) TPK))
 
 (defun f (tee)
   "Computes a series of rather expensive arithmetic operations involving
